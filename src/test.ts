@@ -1,4 +1,4 @@
-import { torch, Tensor } from './index';
+import { torch, Tensor } from './index.js';
 
 console.log('=== TyTorch Test Suite ===\n');
 

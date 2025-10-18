@@ -1,7 +1,32 @@
-import * as path from 'path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const require = createRequire(import.meta.url);
 
 // Load the native addon
-const native = require(path.join(__dirname, '../build/Release/tytorch_native.node'));
+const native = require(join(__dirname, '../build/Release/tytorch_native.node'));
+
+/**
+ * Dtype strings supported by TyTorch
+ */
+export type Dtype = 'float32' | 'float64' | 'int32' | 'int64' | 'int16' | 'int8' | 'uint8' | 'bool' |
+  'f32' | 'f64' | 'i32' | 'i64' | 'i16' | 'i8' | 'u8' | 'float' | 'double' | 'int' | 'long';
+
+/**
+ * Device strings supported by TyTorch
+ */
+export type Device = 'cpu' | 'cuda' | 'mps' | `cuda:${number}` | `mps:${number}`;
+
+/**
+ * Options for tensor creation
+ */
+export interface TensorOptions {
+  dtype?: Dtype;
+  device?: Device;
+}
 
 /**
  * Tensor class - wraps the native tensor with TypeScript
@@ -9,9 +34,9 @@ const native = require(path.join(__dirname, '../build/Release/tytorch_native.nod
 export class Tensor {
   private _native: any;
 
-  constructor(data?: number[] | any) {
+  constructor(data?: number[] | any, options?: TensorOptions) {
     if (data && Array.isArray(data)) {
-      this._native = new native.Tensor(data);
+      this._native = new native.Tensor(data, options);
     } else if (data && data._native) {
       // Copy constructor from another Tensor
       this._native = data._native;
@@ -20,61 +45,201 @@ export class Tensor {
     }
   }
 
+  // ========== Arithmetic Operations ==========
+
   /**
-   * Add two tensors
+   * Add a tensor or scalar
    */
-  add(other: Tensor): Tensor {
-    const result = this._native.add(other._native);
-    return new Tensor(result);
+  add(other: Tensor | number): Tensor {
+    if (typeof other === 'number') {
+      return new Tensor(this._native.add(other));
+    }
+    return new Tensor(this._native.add(other._native));
   }
 
   /**
-   * Subtract two tensors
+   * Subtract a tensor or scalar
    */
-  sub(other: Tensor): Tensor {
-    const result = this._native.sub(other._native);
-    return new Tensor(result);
+  sub(other: Tensor | number): Tensor {
+    if (typeof other === 'number') {
+      return new Tensor(this._native.sub(other));
+    }
+    return new Tensor(this._native.sub(other._native));
   }
 
   /**
-   * Multiply two tensors element-wise
+   * Multiply by a tensor or scalar (element-wise)
    */
-  mul(other: Tensor): Tensor {
-    const result = this._native.mul(other._native);
-    return new Tensor(result);
+  mul(other: Tensor | number): Tensor {
+    if (typeof other === 'number') {
+      return new Tensor(this._native.mul(other));
+    }
+    return new Tensor(this._native.mul(other._native));
   }
 
   /**
-   * Divide two tensors element-wise
+   * Divide by a tensor or scalar (element-wise)
    */
-  div(other: Tensor): Tensor {
-    const result = this._native.div(other._native);
-    return new Tensor(result);
+  div(other: Tensor | number): Tensor {
+    if (typeof other === 'number') {
+      return new Tensor(this._native.div(other));
+    }
+    return new Tensor(this._native.div(other._native));
   }
+
+  // ========== In-place Operations ==========
+
+  /**
+   * Add a tensor or scalar in-place
+   */
+  add_(other: Tensor | number): this {
+    if (typeof other === 'number') {
+      this._native.add_(other);
+    } else {
+      this._native.add_(other._native);
+    }
+    return this;
+  }
+
+  /**
+   * Subtract a tensor or scalar in-place
+   */
+  sub_(other: Tensor | number): this {
+    if (typeof other === 'number') {
+      this._native.sub_(other);
+    } else {
+      this._native.sub_(other._native);
+    }
+    return this;
+  }
+
+  /**
+   * Multiply by a tensor or scalar in-place (element-wise)
+   */
+  mul_(other: Tensor | number): this {
+    if (typeof other === 'number') {
+      this._native.mul_(other);
+    } else {
+      this._native.mul_(other._native);
+    }
+    return this;
+  }
+
+  /**
+   * Divide by a tensor or scalar in-place (element-wise)
+   */
+  div_(other: Tensor | number): this {
+    if (typeof other === 'number') {
+      this._native.div_(other);
+    } else {
+      this._native.div_(other._native);
+    }
+    return this;
+  }
+
+  // ========== Matrix Operations ==========
 
   /**
    * Matrix multiplication
    */
   matmul(other: Tensor): Tensor {
-    const result = this._native.matmul(other._native);
-    return new Tensor(result);
+    return new Tensor(this._native.matmul(other._native));
   }
+
+  // ========== Reduction Operations ==========
 
   /**
    * Sum all elements in the tensor
    */
   sum(): Tensor {
-    const result = this._native.sum();
-    return new Tensor(result);
+    return new Tensor(this._native.sum());
   }
 
   /**
    * Mean of all elements in the tensor
    */
   mean(): Tensor {
-    const result = this._native.mean();
-    return new Tensor(result);
+    return new Tensor(this._native.mean());
   }
+
+  // ========== Conversion Methods ==========
+
+  /**
+   * Convert tensor to another device or dtype
+   * @example
+   * ```typescript
+   * tensor.to('cuda')
+   * tensor.to({ device: 'mps', dtype: 'float64' })
+   * tensor.to('cuda', 'float32')
+   * ```
+   */
+  to(device: Device): Tensor;
+  to(options: TensorOptions): Tensor;
+  to(device: Device, dtype: Dtype): Tensor;
+  to(deviceOrOptions: Device | TensorOptions, dtype?: Dtype): Tensor {
+    if (typeof deviceOrOptions === 'string') {
+      if (dtype) {
+        return new Tensor(this._native.to(deviceOrOptions, dtype));
+      }
+      return new Tensor(this._native.to(deviceOrOptions));
+    }
+    return new Tensor(this._native.to(deviceOrOptions));
+  }
+
+  // ========== Device Management ==========
+
+  /**
+   * Move tensor to CPU
+   */
+  cpu(): Tensor {
+    return new Tensor(this._native.cpu());
+  }
+
+  /**
+   * Move tensor to CUDA
+   */
+  cuda(): Tensor {
+    return new Tensor(this._native.cuda());
+  }
+
+  /**
+   * Move tensor to MPS (Apple Silicon GPU)
+   */
+  mps(): Tensor {
+    return new Tensor(this._native.mps());
+  }
+
+  // ========== Dtype Shortcuts ==========
+
+  /**
+   * Convert to float32
+   */
+  float(): Tensor {
+    return new Tensor(this._native.float());
+  }
+
+  /**
+   * Convert to float64
+   */
+  double(): Tensor {
+    return new Tensor(this._native.double());
+  }
+
+  /**
+   * Convert to int32
+   */
+  int(): Tensor {
+    return new Tensor(this._native.int());
+  }
+
+  /**
+   * Convert to int64
+   */
+  long(): Tensor {
+    return new Tensor(this._native.long());
+  }
+
+  // ========== Properties ==========
 
   /**
    * Get the shape of the tensor
@@ -97,21 +262,7 @@ export class Tensor {
     return this._native.device();
   }
 
-  /**
-   * Move tensor to CPU
-   */
-  cpu(): Tensor {
-    const result = this._native.cpu();
-    return new Tensor(result);
-  }
-
-  /**
-   * Move tensor to CUDA
-   */
-  cuda(): Tensor {
-    const result = this._native.cuda();
-    return new Tensor(result);
-  }
+  // ========== Conversion to JS ==========
 
   /**
    * Convert tensor to JavaScript array
@@ -127,7 +278,12 @@ export class Tensor {
     return this._native.toString();
   }
 
-  // Expose native for internal use
+  // ========== Internal ==========
+
+  /**
+   * @internal
+   * Expose native handle for internal use
+   */
   get _nativeHandle(): any {
     return this._native;
   }
@@ -140,40 +296,83 @@ export namespace torch {
   /**
    * Create a tensor of zeros
    */
-  export function zeros(shape: number[]): Tensor {
+  export function zeros(shape: number[], options?: TensorOptions): Tensor {
     const result = native.zeros(shape);
-    return new Tensor(result);
+    const tensor = new Tensor(result);
+    if (options) {
+      return tensor.to(options);
+    }
+    return tensor;
   }
 
   /**
    * Create a tensor of ones
    */
-  export function ones(shape: number[]): Tensor {
+  export function ones(shape: number[], options?: TensorOptions): Tensor {
     const result = native.ones(shape);
-    return new Tensor(result);
+    const tensor = new Tensor(result);
+    if (options) {
+      return tensor.to(options);
+    }
+    return tensor;
   }
 
   /**
    * Create a tensor with random values from normal distribution
    */
-  export function randn(shape: number[]): Tensor {
+  export function randn(shape: number[], options?: TensorOptions): Tensor {
     const result = native.randn(shape);
-    return new Tensor(result);
+    const tensor = new Tensor(result);
+    if (options) {
+      return tensor.to(options);
+    }
+    return tensor;
   }
 
   /**
    * Add two tensors (functional form)
    */
-  export function add(a: Tensor, b: Tensor): Tensor {
+  export function add(a: Tensor, b: Tensor | number): Tensor {
+    if (typeof b === 'number') {
+      return a.add(b);
+    }
     const result = native.add(a._nativeHandle, b._nativeHandle);
     return new Tensor(result);
   }
 
   /**
+   * Subtract two tensors (functional form)
+   */
+  export function sub(a: Tensor, b: Tensor | number): Tensor {
+    return a.sub(b);
+  }
+
+  /**
+   * Multiply two tensors (functional form)
+   */
+  export function mul(a: Tensor, b: Tensor | number): Tensor {
+    return a.mul(b);
+  }
+
+  /**
+   * Divide two tensors (functional form)
+   */
+  export function div(a: Tensor, b: Tensor | number): Tensor {
+    return a.div(b);
+  }
+
+  /**
+   * Matrix multiplication (functional form)
+   */
+  export function matmul(a: Tensor, b: Tensor): Tensor {
+    return a.matmul(b);
+  }
+
+  /**
    * Create tensor from array
    */
-  export function tensor(data: number[]): Tensor {
-    return new Tensor(data);
+  export function tensor(data: number[], options?: TensorOptions): Tensor {
+    return new Tensor(data, options);
   }
 }
 

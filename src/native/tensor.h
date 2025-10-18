@@ -16,21 +16,49 @@ public:
 private:
   static Napi::FunctionReference constructor;
 
-  // Instance methods
+  // Helper methods
+  static torch::ScalarType ParseDtype(const std::string& dtype_str);
+  static torch::Device ParseDevice(const std::string& device_str);
+
+  // Arithmetic operations
   Napi::Value Add(const Napi::CallbackInfo& info);
   Napi::Value Sub(const Napi::CallbackInfo& info);
   Napi::Value Mul(const Napi::CallbackInfo& info);
   Napi::Value Div(const Napi::CallbackInfo& info);
+
+  // In-place arithmetic operations
+  Napi::Value AddInplace(const Napi::CallbackInfo& info);
+  Napi::Value SubInplace(const Napi::CallbackInfo& info);
+  Napi::Value MulInplace(const Napi::CallbackInfo& info);
+  Napi::Value DivInplace(const Napi::CallbackInfo& info);
+
+  // Matrix operations
   Napi::Value Matmul(const Napi::CallbackInfo& info);
+
+  // Reduction operations
   Napi::Value Sum(const Napi::CallbackInfo& info);
   Napi::Value Mean(const Napi::CallbackInfo& info);
+
+  // Conversion methods
   Napi::Value ToString(const Napi::CallbackInfo& info);
   Napi::Value ToArray(const Napi::CallbackInfo& info);
+  Napi::Value To(const Napi::CallbackInfo& info);
+
+  // Property accessors
   Napi::Value Shape(const Napi::CallbackInfo& info);
   Napi::Value Dtype(const Napi::CallbackInfo& info);
   Napi::Value Device(const Napi::CallbackInfo& info);
+
+  // Device management
   Napi::Value Cpu(const Napi::CallbackInfo& info);
   Napi::Value Cuda(const Napi::CallbackInfo& info);
+  Napi::Value Mps(const Napi::CallbackInfo& info);
+
+  // Dtype shortcuts
+  Napi::Value Float(const Napi::CallbackInfo& info);
+  Napi::Value Double(const Napi::CallbackInfo& info);
+  Napi::Value Int(const Napi::CallbackInfo& info);
+  Napi::Value Long(const Napi::CallbackInfo& info);
 };
 
 #endif
