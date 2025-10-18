@@ -1,0 +1,44 @@
+{
+  "name": "tytorch",
+  "version": "0.1.0",
+  "description": "TypeScript bindings for PyTorch via libtorch",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "install": "node-gyp rebuild",
+    "build": "node-gyp rebuild && tsc",
+    "build:native": "node-gyp rebuild",
+    "build:ts": "tsc",
+    "test": "node dist/test.js"
+  },
+  "keywords": [
+    "pytorch",
+    "libtorch",
+    "tensor",
+    "machine-learning",
+    "deep-learning",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "node-addon-api": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "node-gyp": "^10.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@10.17.0",
+  "gypfile": true
+}
