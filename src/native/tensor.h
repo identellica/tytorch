@@ -10,6 +10,7 @@
 #include "ops/sub.h"
 #include "ops/sub_.h"
 #include "ops/mul.h"
+#include "ops/mul_.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

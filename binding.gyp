@@ -10,7 +10,8 @@
         "src/native/ops/add_.cpp",
         "src/native/ops/sub.cpp",
         "src/native/ops/sub_.cpp",
-        "src/native/ops/mul.cpp"
+        "src/native/ops/mul.cpp",
+        "src/native/ops/mul_.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

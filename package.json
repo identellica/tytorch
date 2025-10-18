@@ -30,7 +30,7 @@
     "typescript"
   ],
   "author": "",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "dependencies": {
     "node-addon-api": "^8.0.0"
   },
