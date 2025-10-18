@@ -15,6 +15,7 @@
 #include "ops/div_.h"
 #include "ops/matmul.h"
 #include "ops/sum.h"
+#include "ops/mean.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

@@ -15,7 +15,8 @@
         "src/native/ops/div.cpp",
         "src/native/ops/div_.cpp",
         "src/native/ops/matmul.cpp",
-        "src/native/ops/sum.cpp"
+        "src/native/ops/sum.cpp",
+        "src/native/ops/mean.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
