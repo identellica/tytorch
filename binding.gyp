@@ -4,7 +4,8 @@
       "target_name": "tytorch_native",
       "sources": [
         "src/native/addon.cpp",
-        "src/native/tensor.cpp"
+        "src/native/tensor.cpp",
+        "src/native/utils.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

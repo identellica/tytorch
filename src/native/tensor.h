@@ -16,10 +16,6 @@ public:
 private:
   static Napi::FunctionReference constructor;
 
-  // Helper methods
-  static torch::ScalarType ParseDtype(const std::string& dtype_str);
-  static torch::Device ParseDevice(const std::string& device_str);
-
   // Arithmetic operations
   Napi::Value Add(const Napi::CallbackInfo& info);
   Napi::Value Sub(const Napi::CallbackInfo& info);

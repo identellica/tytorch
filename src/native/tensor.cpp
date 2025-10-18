@@ -1,32 +1,8 @@
 #include "tensor.h"
+#include "utils.h"
 #include <sstream>
 
 Napi::FunctionReference Tensor::constructor;
-
-// Helper: Parse dtype string to torch::ScalarType
-torch::ScalarType Tensor::ParseDtype(const std::string& dtype_str) {
-  if (dtype_str == "float32" || dtype_str == "f32" || dtype_str == "float") return torch::kFloat32;
-  if (dtype_str == "float64" || dtype_str == "f64" || dtype_str == "double") return torch::kFloat64;
-  if (dtype_str == "int32" || dtype_str == "i32" || dtype_str == "int") return torch::kInt32;
-  if (dtype_str == "int64" || dtype_str == "i64" || dtype_str == "long") return torch::kInt64;
-  if (dtype_str == "int16" || dtype_str == "i16" || dtype_str == "short") return torch::kInt16;
-  if (dtype_str == "int8" || dtype_str == "i8") return torch::kInt8;
-  if (dtype_str == "uint8" || dtype_str == "u8") return torch::kUInt8;
-  if (dtype_str == "bool") return torch::kBool;
-  return torch::kFloat32; // default
-}
-
-// Helper: Parse device string to torch::Device
-torch::Device Tensor::ParseDevice(const std::string& device_str) {
-  if (device_str == "cpu") return torch::kCPU;
-  if (device_str == "cuda" || device_str == "cuda:0") return torch::Device(torch::kCUDA, 0);
-  if (device_str.rfind("cuda:", 0) == 0) {
-    int device_id = std::stoi(device_str.substr(5));
-    return torch::Device(torch::kCUDA, device_id);
-  }
-  if (device_str == "mps" || device_str == "mps:0") return torch::Device(torch::kMPS, 0);
-  return torch::kCPU; // default
-}
 
 Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
   Napi::Function func = DefineClass(env, "Tensor", {
@@ -112,7 +88,7 @@ Tensor::Tensor(const Napi::CallbackInfo& info) : Napi::ObjectWrap<Tensor>(info) 
         Napi::Value device_val = opts.Get("device");
         if (device_val.IsString()) {
           std::string device_str = device_val.As<Napi::String>().Utf8Value();
-          options = options.device(ParseDevice(device_str));
+          options = options.device(TyTorchUtils::ParseDevice(device_str));
         }
       }
 
@@ -121,7 +97,7 @@ Tensor::Tensor(const Napi::CallbackInfo& info) : Napi::ObjectWrap<Tensor>(info) 
         Napi::Value dtype_val = opts.Get("dtype");
         if (dtype_val.IsString()) {
           std::string dtype_str = dtype_val.As<Napi::String>().Utf8Value();
-          options = options.dtype(ParseDtype(dtype_str));
+          options = options.dtype(TyTorchUtils::ParseDtype(dtype_str));
         }
       }
     }
@@ -361,13 +337,13 @@ Napi::Value Tensor::To(const Napi::CallbackInfo& info) {
   // Case 1: .to("cuda") or .to("mps")
   if (info[0].IsString()) {
     std::string device_str = info[0].As<Napi::String>().Utf8Value();
-    options = torch::TensorOptions().device(ParseDevice(device_str));
+    options = torch::TensorOptions().device(TyTorchUtils::ParseDevice(device_str));
     has_options = true;
 
     // Case 2: .to("cuda", "float64")
     if (info.Length() > 1 && info[1].IsString()) {
       std::string dtype_str = info[1].As<Napi::String>().Utf8Value();
-      options = options.dtype(ParseDtype(dtype_str));
+      options = options.dtype(TyTorchUtils::ParseDtype(dtype_str));
     }
   }
   // Case 3: .to({ device: "cuda", dtype: "float64" })
@@ -378,7 +354,7 @@ Napi::Value Tensor::To(const Napi::CallbackInfo& info) {
       Napi::Value device_val = opts.Get("device");
       if (device_val.IsString()) {
         std::string device_str = device_val.As<Napi::String>().Utf8Value();
-        options = torch::TensorOptions().device(ParseDevice(device_str));
+        options = torch::TensorOptions().device(TyTorchUtils::ParseDevice(device_str));
         has_options = true;
       }
     }
@@ -388,9 +364,9 @@ Napi::Value Tensor::To(const Napi::CallbackInfo& info) {
       if (dtype_val.IsString()) {
         std::string dtype_str = dtype_val.As<Napi::String>().Utf8Value();
         if (has_options) {
-          options = options.dtype(ParseDtype(dtype_str));
+          options = options.dtype(TyTorchUtils::ParseDtype(dtype_str));
         } else {
-          options = torch::TensorOptions().dtype(ParseDtype(dtype_str));
+          options = torch::TensorOptions().dtype(TyTorchUtils::ParseDtype(dtype_str));
           has_options = true;
         }
       }
