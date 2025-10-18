@@ -5,7 +5,8 @@
       "sources": [
         "src/native/addon.cpp",
         "src/native/tensor.cpp",
-        "src/native/utils.cpp"
+        "src/native/utils.cpp",
+        "src/native/ops/add.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

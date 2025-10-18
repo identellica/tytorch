@@ -110,30 +110,7 @@ Tensor::Tensor(const Napi::CallbackInfo& info) : Napi::ObjectWrap<Tensor>(info) 
 }
 
 // Arithmetic operations with scalar and tensor support
-Napi::Value Tensor::Add(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  if (info.Length() < 1) {
-    Napi::TypeError::New(env, "Expected at least one argument").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  torch::Tensor result;
-
-  // Check if argument is a number (scalar) or Tensor
-  if (info[0].IsNumber()) {
-    double scalar = info[0].As<Napi::Number>().DoubleValue();
-    result = this->tensor + scalar;
-  } else if (info[0].IsObject()) {
-    Tensor* other = Napi::ObjectWrap<Tensor>::Unwrap(info[0].As<Napi::Object>());
-    result = this->tensor + other->tensor;
-  } else {
-    Napi::TypeError::New(env, "Expected Tensor or number").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  return Tensor::NewInstance(env, result);
-}
+// Add implementation moved to ops/add.cpp
 
 Napi::Value Tensor::Sub(const Napi::CallbackInfo& info) {
   Napi::Env env = info.Env();

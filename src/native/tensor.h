@@ -4,6 +4,9 @@
 #include <napi.h>
 #include <torch/torch.h>
 
+// Include operation headers
+#include "ops/add.h"
+
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
   static Napi::Object Init(Napi::Env env, Napi::Object exports);
