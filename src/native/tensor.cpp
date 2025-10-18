@@ -151,9 +151,8 @@ Napi::Value Tensor::Matmul(const Napi::CallbackInfo& info) {
 }
 
 Napi::Value Tensor::Sum(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-  torch::Tensor result = this->tensor.sum();
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/sum.cpp
+  return TensorOps::Sum(this, info);
 }
 
 Napi::Value Tensor::Mean(const Napi::CallbackInfo& info) {

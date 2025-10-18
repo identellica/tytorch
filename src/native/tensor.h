@@ -14,6 +14,7 @@
 #include "ops/div.h"
 #include "ops/div_.h"
 #include "ops/matmul.h"
+#include "ops/sum.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
