@@ -6,7 +6,9 @@
         "src/native/addon.cpp",
         "src/native/tensor.cpp",
         "src/native/utils.cpp",
-        "src/native/ops/add.cpp"
+        "src/native/ops/add.cpp",
+        "src/native/ops/add_.cpp",
+        "src/native/ops/sub.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

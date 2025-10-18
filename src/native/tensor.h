@@ -6,6 +6,8 @@
 
 // Include operation headers
 #include "ops/add.h"
+#include "ops/add_.h"
+#include "ops/sub.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

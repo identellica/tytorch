@@ -113,27 +113,8 @@ Tensor::Tensor(const Napi::CallbackInfo& info) : Napi::ObjectWrap<Tensor>(info) 
 // Add implementation moved to ops/add.cpp
 
 Napi::Value Tensor::Sub(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  if (info.Length() < 1) {
-    Napi::TypeError::New(env, "Expected at least one argument").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  torch::Tensor result;
-
-  if (info[0].IsNumber()) {
-    double scalar = info[0].As<Napi::Number>().DoubleValue();
-    result = this->tensor - scalar;
-  } else if (info[0].IsObject()) {
-    Tensor* other = Napi::ObjectWrap<Tensor>::Unwrap(info[0].As<Napi::Object>());
-    result = this->tensor - other->tensor;
-  } else {
-    Napi::TypeError::New(env, "Expected Tensor or number").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/sub.cpp
+  return TensorOps::Sub(this, info);
 }
 
 Napi::Value Tensor::Mul(const Napi::CallbackInfo& info) {
@@ -185,27 +166,7 @@ Napi::Value Tensor::Div(const Napi::CallbackInfo& info) {
 }
 
 // In-place operations
-Napi::Value Tensor::AddInplace(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  if (info.Length() < 1) {
-    Napi::TypeError::New(env, "Expected at least one argument").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  if (info[0].IsNumber()) {
-    double scalar = info[0].As<Napi::Number>().DoubleValue();
-    this->tensor.add_(scalar);
-  } else if (info[0].IsObject()) {
-    Tensor* other = Napi::ObjectWrap<Tensor>::Unwrap(info[0].As<Napi::Object>());
-    this->tensor.add_(other->tensor);
-  } else {
-    Napi::TypeError::New(env, "Expected Tensor or number").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  return info.This();
-}
+// AddInplace implementation moved to ops/add_.cpp
 
 Napi::Value Tensor::SubInplace(const Napi::CallbackInfo& info) {
   Napi::Env env = info.Env();
