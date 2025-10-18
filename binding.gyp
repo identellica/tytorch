@@ -13,7 +13,8 @@
         "src/native/ops/mul.cpp",
         "src/native/ops/mul_.cpp",
         "src/native/ops/div.cpp",
-        "src/native/ops/div_.cpp"
+        "src/native/ops/div_.cpp",
+        "src/native/ops/matmul.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

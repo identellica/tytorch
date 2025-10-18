@@ -146,17 +146,8 @@ Napi::Value Tensor::DivInplace(const Napi::CallbackInfo& info) {
 }
 
 Napi::Value Tensor::Matmul(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  if (info.Length() < 1 || !info[0].IsObject()) {
-    Napi::TypeError::New(env, "Expected Tensor argument").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  Tensor* other = Napi::ObjectWrap<Tensor>::Unwrap(info[0].As<Napi::Object>());
-  torch::Tensor result = this->tensor.matmul(other->tensor);
-
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/matmul.cpp
+  return TensorOps::Matmul(this, info);
 }
 
 Napi::Value Tensor::Sum(const Napi::CallbackInfo& info) {
