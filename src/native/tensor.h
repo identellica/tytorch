@@ -12,6 +12,7 @@
 #include "ops/mul.h"
 #include "ops/mul_.h"
 #include "ops/div.h"
+#include "ops/div_.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

@@ -141,25 +141,8 @@ Napi::Value Tensor::MulInplace(const Napi::CallbackInfo& info) {
 }
 
 Napi::Value Tensor::DivInplace(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  if (info.Length() < 1) {
-    Napi::TypeError::New(env, "Expected at least one argument").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  if (info[0].IsNumber()) {
-    double scalar = info[0].As<Napi::Number>().DoubleValue();
-    this->tensor.div_(scalar);
-  } else if (info[0].IsObject()) {
-    Tensor* other = Napi::ObjectWrap<Tensor>::Unwrap(info[0].As<Napi::Object>());
-    this->tensor.div_(other->tensor);
-  } else {
-    Napi::TypeError::New(env, "Expected Tensor or number").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  return info.This();
+  // Implementation moved to ops/div_.cpp
+  return TensorOps::DivInplace(this, info);
 }
 
 Napi::Value Tensor::Matmul(const Napi::CallbackInfo& info) {
