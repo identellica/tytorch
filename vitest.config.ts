@@ -10,7 +10,7 @@ export default defineConfig({
       },
     },
     // Test files pattern
-    include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    include: ['test/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     // Global test timeout
     testTimeout: 10000,
     // Show test output

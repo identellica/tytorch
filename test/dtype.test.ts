@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { torch } from '../index.js';
+import { torch } from '../src/index.js';
 
 describe('Dtype Conversion', () => {
   it('should convert to float32', () => {
