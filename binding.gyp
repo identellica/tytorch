@@ -36,7 +36,9 @@
         "src/native/ops/squeeze.cpp",
         "src/native/ops/transpose.cpp",
         "src/native/ops/permute.cpp",
-        "src/native/ops/requires_grad.cpp"
+        "src/native/ops/requires_grad.cpp",
+        "src/native/ops/backward.cpp",
+        "src/native/ops/grad.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

@@ -387,6 +387,45 @@ export class Tensor {
     this._native.setRequiresGrad(value);
   }
 
+  /**
+   * Compute gradients via backpropagation
+   * For scalar tensors, call without arguments.
+   * For non-scalar tensors, pass a gradient tensor of the same shape.
+   * @param gradient - Optional gradient tensor for non-scalar backward
+   * @example
+   * const x = torch.tensor([2.0, 3.0], { requires_grad: true });
+   * const y = x.mul(x);
+   * const z = y.sum();
+   * z.backward();
+   * console.log(x.grad.toArray()); // [4.0, 6.0]
+   */
+  backward(gradient?: Tensor): void {
+    if (gradient) {
+      this._native.backward(gradient._nativeHandle);
+    } else {
+      this._native.backward();
+    }
+  }
+
+  /**
+   * Get the gradient tensor computed by backward()
+   * Returns null if no gradient has been computed
+   * @returns Gradient tensor or null
+   * @example
+   * const x = torch.tensor([2.0, 3.0], { requires_grad: true });
+   * console.log(x.grad); // null
+   * const z = x.sum();
+   * z.backward();
+   * console.log(x.grad.toArray()); // [1.0, 1.0]
+   */
+  get grad(): Tensor | null {
+    const gradNative = this._native.getGrad();
+    if (gradNative === null) {
+      return null;
+    }
+    return new Tensor(gradNative);
+  }
+
   // ========== Conversion to JS ==========
 
   /**

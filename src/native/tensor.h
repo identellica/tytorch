@@ -36,6 +36,8 @@
 #include "ops/transpose.h"
 #include "ops/permute.h"
 #include "ops/requires_grad.h"
+#include "ops/backward.h"
+#include "ops/grad.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -100,6 +102,8 @@ private:
   // Autograd operations
   Napi::Value GetRequiresGrad(const Napi::CallbackInfo& info);
   Napi::Value SetRequiresGrad(const Napi::CallbackInfo& info);
+  Napi::Value Backward(const Napi::CallbackInfo& info);
+  Napi::Value GetGrad(const Napi::CallbackInfo& info);
 };
 
 #endif
