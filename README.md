@@ -10,10 +10,57 @@ to Node.js with complete type safety.
 - 🎯 Familiar PyTorch-style API
 - 🖥️ Support for CPU, CUDA, and Apple Silicon (MPS) devices
 - 🚀 Zero-copy operations where possible
-- 🧪 Comprehensive test coverage (324 tests)
+- 🧪 Comprehensive test coverage (500+ tests across unit/cpu/mps suites)
 - 📦 ES Module support
 
 ## Installation
+
+### Step 1: Install PyTorch (libtorch)
+
+**TyTorch requires PyTorch's C++ library (libtorch) to be installed on your system.** This is a critical prerequisite.
+
+#### macOS (Homebrew + Python)
+
+```bash
+# Install Python and PyTorch via pip
+brew install python@3.11
+pip3 install torch torchvision torchaudio
+
+# Set environment variables (add to your shell config)
+# For bash/zsh (~/.bashrc or ~/.zshrc):
+export LIBTORCH="/opt/homebrew/lib/python3.11/site-packages/torch"
+export DYLD_LIBRARY_PATH="$LIBTORCH/lib:$DYLD_LIBRARY_PATH"
+
+# For nushell (~/.config/nushell/env.nu):
+$env.LIBTORCH = "/opt/homebrew/lib/python3.11/site-packages/torch"
+$env.DYLD_LIBRARY_PATH = ($env.LIBTORCH | path join "lib")
+```
+
+#### Linux
+
+```bash
+# Install PyTorch via pip
+pip3 install torch torchvision torchaudio
+
+# Set environment variables (add to ~/.bashrc or ~/.zshrc)
+export LIBTORCH="$(python3 -c 'import torch; print(torch.__path__[0])')"
+export LD_LIBRARY_PATH="$LIBTORCH/lib:$LD_LIBRARY_PATH"
+```
+
+#### Windows
+
+```powershell
+# Install PyTorch via pip
+pip install torch torchvision torchaudio
+
+# Set environment variables (PowerShell)
+$env:LIBTORCH = python -c "import torch; print(torch.__path__[0])"
+$env:PATH = "$env:LIBTORCH\lib;$env:PATH"
+```
+
+**Note:** Adjust Python version (3.11) to match your installation. Verify with `python3 --version`.
+
+### Step 2: Install TyTorch
 
 ```bash
 npm install tytorch
@@ -26,8 +73,17 @@ This will automatically build the native addon using node-gyp.
 ### Requirements
 
 - Node.js >= 24.0.0
-- PyTorch (libtorch) installed on your system
+- PyTorch (libtorch) installed (see Step 1 above)
 - C++17 compatible compiler
+- Environment variables set correctly (`LIBTORCH`, `DYLD_LIBRARY_PATH` / `LD_LIBRARY_PATH`)
+
+### Platform Support
+
+- **macOS** (Apple Silicon and Intel) - Fully tested ✅
+- **Linux** (x86_64) - Should work ⚠️
+- **Windows** - Experimental, may be broken ⚠️
+
+**Note:** This is a prototype package currently tested only on macOS. Linux and Windows support is in progress.
 
 ## Quick Start
 
@@ -73,14 +129,18 @@ if (torch.mps.is_available()) {
 
 **Phase 1: Core Refactoring** ✅ **COMPLETE**
 
-- All 24 tensor operations extracted to modular files
-- Test suite reorganized (unit/cpu/mps)
-- 324 tests passing
+- Modular C++ operations (one file per operation)
+- Test suite organized into unit/cpu/mps suites
+- 500+ tests passing
 - Clean, maintainable architecture
 
 **Phase 2: Essential ML Methods** 🚧 **IN PROGRESS**
 
-- Implementing methods needed for real machine learning
+- ✅ Shape operations (reshape, transpose, squeeze, unsqueeze, permute, flatten)
+- ✅ Autograd support (backward, gradients, requires_grad)
+- ✅ Activation functions (relu, sigmoid, tanh, softmax, log_softmax)
+- ✅ Loss functions (mse_loss, cross_entropy, nll_loss, binary_cross_entropy)
+- 🚧 Next: Indexing, slicing, concatenation
 - See [TODO.md](./TODO.md) for detailed roadmap
 
 ## API Reference
@@ -217,8 +277,10 @@ pnpm test:ui
 ### Test Organization
 
 - **Unit Tests** (`test/unit/`) - Device-agnostic core functionality
-- **CPU Tests** (`test/cpu/`) - CPU-specific tests (128 tests)
-- **MPS Tests** (`test/mps/`) - Apple Silicon GPU tests (159 tests)
+- **CPU Tests** (`test/cpu/`) - CPU-specific tests
+- **MPS Tests** (`test/mps/`) - Apple Silicon GPU tests
+
+All three test suites run sequentially via `pnpm test`. Each operation typically has three test files (one per suite).
 
 ## Project Structure
 
@@ -247,14 +309,21 @@ tytorch/
 
 See [TODO.md](./TODO.md) for the complete development roadmap.
 
+**Recently Completed:**
+
+- ✅ Tensor shape operations (reshape, transpose, squeeze, unsqueeze, permute, flatten)
+- ✅ Autograd support (backward, gradients, requires_grad, detach, zero_grad, no_grad)
+- ✅ Activation functions (relu, sigmoid, tanh, softmax, log_softmax)
+- ✅ Loss functions (mse_loss, cross_entropy, nll_loss, binary_cross_entropy)
+
 **Coming Soon:**
 
-- Tensor shape operations (reshape, transpose, squeeze, unsqueeze)
-- Autograd support (backward, gradients)
-- Activation functions (relu, sigmoid, softmax)
-- Loss functions (cross_entropy, mse_loss)
-- Indexing and slicing
-- More tensor operations
+- Indexing and slicing (`slice`, `index_select`, `[]` operator)
+- Concatenation and stacking (`cat`, `stack`, `split`, `chunk`)
+- Advanced reductions (`max`, `min`, `argmax`, `argmin` with dimensions)
+- Element-wise math operations (`pow`, `sqrt`, `exp`, `log`, `abs`)
+- Comparison operations (`eq`, `ne`, `gt`, `lt`)
+- More tensor creation utilities (`clone`, `randint`, `arange`, `linspace`, `eye`)
 
 ## Performance
 
@@ -272,9 +341,11 @@ architecture documentation.
 
 ## Platform Support
 
-- **macOS** (tested on Apple Silicon with MPS)
-- **Linux** (with CUDA support)
-- **Windows** (experimental)
+- **macOS** (Apple Silicon and Intel) - Fully tested ✅
+- **Linux** (x86_64 with CUDA support) - Should work ⚠️
+- **Windows** - Experimental, may be broken ⚠️
+
+**Note:** This is a prototype package currently tested only on macOS. Linux and Windows support is in progress.
 
 ## License
 

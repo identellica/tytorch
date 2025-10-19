@@ -1,0 +1,39 @@
+# Test files
+test/
+*.test.ts
+*.test.js
+
+# Development documentation
+TODO.md
+CLAUDE.md
+.claude/
+
+# TypeScript source (we ship compiled dist/ instead)
+src/*.ts
+tsconfig.json
+
+# Build artifacts (intermediate files)
+build/
+*.tsbuildinfo
+
+# Development tools
+.github/
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# Misc
+.DS_Store
+*.log
+coverage/
+.vitest/
+node_modules/
+
+# Keep these files (they're needed):
+# - dist/ (compiled TypeScript output)
+# - src/native/ (C++ source for native addon compilation)
+# - binding.gyp (node-gyp configuration)
+# - README.md, LICENSE, package.json

@@ -11,6 +11,13 @@
       "types": "./dist/index.d.ts"
     }
   },
+  "files": [
+    "dist/",
+    "src/native/",
+    "binding.gyp",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "install": "node-gyp rebuild",
     "build": "node-gyp build --jobs max && tsc",
@@ -24,7 +31,8 @@
     "test:mps": "vitest run test/mps",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "pnpm build && pnpm test"
   },
   "keywords": [
     "pytorch",
@@ -34,8 +42,16 @@
     "deep-learning",
     "typescript"
   ],
-  "author": "",
+  "author": "Ryan X. Charles <ryan@ryanxcharles.com> (https://ryanxcharles.com)",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/identellica/tytorch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/identellica/tytorch/issues"
+  },
+  "homepage": "https://github.com/identellica/tytorch#readme",
   "dependencies": {
     "node-addon-api": "^8.0.0"
   },
