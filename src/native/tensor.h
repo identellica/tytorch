@@ -16,6 +16,7 @@
 #include "ops/matmul.h"
 #include "ops/sum.h"
 #include "ops/mean.h"
+#include "ops/cpu.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

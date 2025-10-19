@@ -320,9 +320,8 @@ Napi::Value Tensor::Device(const Napi::CallbackInfo& info) {
 
 // Device management
 Napi::Value Tensor::Cpu(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-  torch::Tensor result = this->tensor.cpu();
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/cpu.cpp
+  return TensorOps::Cpu(this, info);
 }
 
 Napi::Value Tensor::Cuda(const Napi::CallbackInfo& info) {
