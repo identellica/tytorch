@@ -594,6 +594,25 @@ export namespace torch {
   export function tensor(data: number[], options?: TensorOptions): Tensor {
     return new Tensor(data, options);
   }
+
+  /**
+   * Execute a callback function with gradient tracking disabled
+   * This is useful for inference and evaluation where gradients are not needed
+   * @param callback Function to execute without gradient tracking
+   * @example
+   * const x = torch.tensor([1.0, 2.0, 3.0], { requires_grad: true });
+   * const y = x.mul(2); // y.requires_grad = true
+   *
+   * torch.noGrad(() => {
+   *   const z = x.mul(3); // z.requires_grad = false
+   *   console.log(z.requires_grad); // false
+   * });
+   *
+   * const w = x.mul(4); // w.requires_grad = true (back to normal)
+   */
+  export function noGrad(callback: () => void): void {
+    native.noGrad(callback);
+  }
 }
 
 // Default export

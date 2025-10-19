@@ -41,6 +41,7 @@
         "src/native/ops/grad.cpp",
         "src/native/ops/zero_grad.cpp",
         "src/native/ops/detach.cpp",
+        "src/native/ops/no_grad.cpp",
         "src/native/ops/relu.cpp"
       ],
       "include_dirs": [

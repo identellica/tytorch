@@ -6,18 +6,18 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 356 tests passing
+- 374 tests passing
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
-- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Core autograd complete (`requires_grad`, `backward()`, `grad`, `zero_grad()`, `detach()`), `relu()` complete
+- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Autograd ✅ COMPLETE (all 6 utilities), `relu()` ✅ complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (37)
+## ✅ Completed Methods (38)
 
 ### Arithmetic Operations (8)
 
@@ -74,13 +74,14 @@
 - ✅ `transpose()` - Swap two dimensions of the tensor
 - ✅ `permute()` - Reorder dimensions according to specified order
 
-### Autograd Operations (6)
+### Autograd Operations (7)
 
 - ✅ `requires_grad` - Property to mark tensors for gradient tracking
 - ✅ `backward()` - Compute gradients via backpropagation
 - ✅ `grad` - Property to access computed gradients
 - ✅ `zero_grad()` - Clear gradients (sets grad to None)
 - ✅ `detach()` - Detach tensor from computation graph
+- ✅ `no_grad()` - Context function to disable gradient tracking
 - ✅ `relu()` - ReLU activation function (max(0, x))
 
 ---
@@ -103,14 +104,14 @@ models.
 **Why**: Every ML model needs to manipulate tensor shapes for layers, batches,
 etc.
 
-### 2. Autograd / Gradient Computation (CRITICAL)
+### 2. Autograd / Gradient Computation (CRITICAL) ✅ COMPLETE
 
 - [x] `requires_grad` property - Mark tensors for gradient tracking
 - [x] `backward()` - Compute gradients via backpropagation
 - [x] `grad` property - Access computed gradients
 - [x] `zero_grad()` - Clear gradients (sets grad to None)
 - [x] `detach()` - Detach from computation graph
-- [ ] `no_grad()` context - Disable gradient tracking
+- [x] `no_grad()` context - Disable gradient tracking
 
 **Why**: This is THE foundation of training. No autograd = no learning!
 
@@ -337,7 +338,7 @@ These methods are useful but not critical for basic ML workflows.
 - Clean modular structure: one C++ file per operation
 - Operations in `src/native/ops/` directory
 - Consistent TensorOps namespace pattern
-- Comprehensive test coverage (356 tests passing across 30 test files)
+- Comprehensive test coverage (374 tests passing across 33 test files)
 
 ### Development Guidelines
 

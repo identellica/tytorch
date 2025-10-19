@@ -1,6 +1,7 @@
 #include <napi.h>
 #include <torch/torch.h>
 #include "tensor.h"
+#include "ops/no_grad.h"
 
 // Initialize the addon
 Napi::Object Init(Napi::Env env, Napi::Object exports) {
@@ -94,6 +95,8 @@ Napi::Object Init(Napi::Env env, Napi::Object exports) {
     torch::Tensor tensor = torch::randn(sizes);
     return Tensor::NewInstance(env, tensor);
   }));
+
+  exports.Set("noGrad", Napi::Function::New(env, TensorOps::NoGrad));
 
   return exports;
 }
