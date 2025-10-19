@@ -1,112 +1,333 @@
-# TyTorch Refactoring TODO
+# TyTorch Development Roadmap
 
-## Current Status
-**Completed: 11/27 operations**
-**Total Tests: 284 passing**
+## Project Status
 
-## Completed Operations ✅
+**Phase 1: Core Refactoring** ✅ COMPLETE
+
+- All 24 tensor operations extracted to modular files
+- Test suite reorganized (unit/cpu/mps)
+- 324 tests passing
+- Clean, maintainable architecture established
+
+**Phase 2: Essential ML Methods** 🚧 IN PROGRESS
+
+- Focus on methods needed for real machine learning work
+- Prioritize training and inference capabilities
+
+---
+
+## ✅ Completed Methods (24)
 
 ### Arithmetic Operations (8)
-1. ✅ **add** - Element-wise addition (tensor + tensor, tensor + scalar)
-2. ✅ **add_** - In-place element-wise addition
-3. ✅ **sub** - Element-wise subtraction (tensor - tensor, tensor - scalar)
-4. ✅ **sub_** - In-place element-wise subtraction
-5. ✅ **mul** - Element-wise multiplication (tensor * tensor, tensor * scalar)
-6. ✅ **mul_** - In-place element-wise multiplication
-7. ✅ **div** - Element-wise division (tensor / tensor, tensor / scalar)
-8. ✅ **div_** - In-place element-wise division
+
+- ✅ `add()` - Element-wise addition (tensor + tensor, tensor + scalar)
+- ✅ `add_()` - In-place element-wise addition
+- ✅ `sub()` - Element-wise subtraction
+- ✅ `sub_()` - In-place element-wise subtraction
+- ✅ `mul()` - Element-wise multiplication
+- ✅ `mul_()` - In-place element-wise multiplication
+- ✅ `div()` - Element-wise division
+- ✅ `div_()` - In-place element-wise division
 
 ### Matrix Operations (1)
-9. ✅ **matmul** - Matrix multiplication (supports vector dot products, matrix-vector, matrix-matrix)
+
+- ✅ `matmul()` - Matrix multiplication (dot products, matrix-vector,
+  matrix-matrix)
 
 ### Reduction Operations (2)
-10. ✅ **sum** - Sum all elements of a tensor to a scalar
-11. ✅ **mean** - Compute arithmetic mean of all elements
 
-## Remaining Operations (16)
+- ✅ `sum()` - Sum all elements to scalar
+- ✅ `mean()` - Arithmetic mean of all elements
 
-### Device/Dtype Conversion (4)
-- [ ] **to** - Generic device/dtype conversion method
-- [ ] **cpu** - Move tensor to CPU device
-- [ ] **cuda** - Move tensor to CUDA device (if available)
-- [ ] **mps** - Move tensor to MPS device (Apple Silicon)
+### Device Management (4)
 
-### Dtype Shortcuts (4)
-- [ ] **float** - Convert to float32 dtype
-- [ ] **double** - Convert to float64 dtype
-- [ ] **int** - Convert to int32 dtype
-- [ ] **long** - Convert to int64 dtype
+- ✅ `cpu()` - Move tensor to CPU
+- ✅ `cuda()` - Move tensor to CUDA (with availability check)
+- ✅ `mps()` - Move tensor to Apple Silicon MPS
+- ✅ `to()` - Generic device/dtype conversion
+
+### Dtype Conversions (4)
+
+- ✅ `float()` - Convert to float32
+- ✅ `double()` - Convert to float64
+- ✅ `int()` - Convert to int32
+- ✅ `long()` - Convert to int64
 
 ### Property Accessors (3)
-- [ ] **shape** - Get tensor shape (property/getter)
-- [ ] **dtype** - Get tensor dtype (property/getter)
-- [ ] **device** - Get tensor device (property/getter)
 
-### Conversion Methods (2)
-- [ ] **toArray** - Convert tensor to JavaScript array
-- [ ] **toString** - Convert tensor to string representation
+- ✅ `shape` - Get tensor shape
+- ✅ `dtype` - Get tensor dtype
+- ✅ `device` - Get tensor device
 
-### Additional (3)
-- [ ] Any other instance methods in tensor.cpp not yet covered
+### Utility Methods (2)
 
-## Extraction Pattern Established
+- ✅ `toString()` - Convert to PyTorch string format
+- ✅ `toArray()` - Convert to JavaScript array
 
-For each operation, we follow this pattern:
+---
 
-1. Create `src/native/ops/{operation}.h` with:
-   - Include guards
-   - Forward declaration of Tensor class
-   - TensorOps namespace with function declaration
+## 🎯 High Priority: Essential ML Methods
 
-2. Create `src/native/ops/{operation}.cpp` with:
-   - Implementation in TensorOps namespace
-   - Proper error handling
-   - Delegation to PyTorch operations
+These are the **most critical methods** needed to build, train, and use real ML
+models.
 
-3. Update `src/native/tensor.h`:
-   - Add `#include "ops/{operation}.h"` to includes section
+### 1. Tensor Shape Operations (CRITICAL)
 
-4. Update `src/native/tensor.cpp`:
-   - Replace method implementation with delegation to `TensorOps::{Operation}`
-   - Add comment: `// Implementation moved to ops/{operation}.cpp`
+- [ ] `reshape()` / `view()` - Reshape without copying (e.g., flatten for FC
+      layers)
+- [ ] `unsqueeze()` - Add dimension (e.g., add batch dimension)
+- [ ] `squeeze()` - Remove singleton dimensions
+- [ ] `transpose()` - Swap two dimensions (e.g., for convolutions)
+- [ ] `permute()` - Arbitrary dimension reordering
+- [ ] `flatten()` - Flatten to 1D (convenience method)
 
-5. Update `binding.gyp`:
-   - Add `"src/native/ops/{operation}.cpp"` to sources array
+**Why**: Every ML model needs to manipulate tensor shapes for layers, batches,
+etc.
 
-6. Build and test:
-   - Run `pnpm build`
-   - Run `pnpm test` to ensure existing tests pass
+### 2. Autograd / Gradient Computation (CRITICAL)
 
-7. Create test files:
-   - `test/cpu/{operation}.test.ts` - CPU device tests (10-16 tests)
-   - `test/mps/{operation}.test.ts` - MPS device tests (mirror CPU tests)
+- [ ] `requires_grad` property - Mark tensors for gradient tracking
+- [ ] `backward()` - Compute gradients via backpropagation
+- [ ] `grad` property - Access computed gradients
+- [ ] `zero_grad()` / `zero_()` - Clear gradients
+- [ ] `detach()` - Detach from computation graph
+- [ ] `no_grad()` context - Disable gradient tracking
 
-8. Final verification:
-   - Run `pnpm test` to ensure all tests pass
+**Why**: This is THE foundation of training. No autograd = no learning!
 
-## Test Patterns
+### 3. Activation Functions (CRITICAL)
 
-### Test Structure
-- Use `torch.ones()`, `torch.zeros()`, `torch.tensor()` for creating test data
-- Avoid using `torch.tensor()` with 2D arrays directly (not implemented yet)
-- For 2D tensors, use `torch.ones([rows, cols])` and `.mul()` to set values
-- Use `expectTensorValues()`, `expectDevice()`, `expectShape()` helpers
+- [ ] `relu()` - ReLU activation (most common)
+- [ ] `sigmoid()` - Sigmoid activation
+- [ ] `tanh()` - Hyperbolic tangent
+- [ ] `softmax()` - Softmax (for classification)
+- [ ] `log_softmax()` - Log-softmax (numerically stable)
 
-### Test Categories (per operation)
-1. **Basic Operations** - Core functionality
-2. **Different Values** - Positive, negative, mixed, zeros, decimals
-3. **Scaled Tensors** - Operations on modified tensors
-4. **Chaining** - Method chaining support
-5. **Edge Cases** - Single elements, large tensors, special cases
+**Why**: Essential for any neural network layer.
 
-### Notes
-- MPS tests must include `beforeAll()` hook to skip if MPS unavailable
-- MPS results must call `.cpu()` before assertions
-- Scalar results should be wrapped in arrays: `expectTensorValues(result, [42])`
-- Shape is a property, not a method: use `result.shape` not `result.shape()`
+### 4. Loss Functions (CRITICAL)
 
-## Next Steps
+- [ ] `mse_loss()` - Mean squared error (regression)
+- [ ] `cross_entropy()` - Cross-entropy loss (classification)
+- [ ] `nll_loss()` - Negative log-likelihood
+- [ ] `binary_cross_entropy()` - Binary classification loss
 
-1. Continue extracting remaining operations in order
-2. Consider whether property accessors need different pattern
-3. Keep all tests passing after each extraction
+**Why**: Can't train without computing loss!
+
+### 5. Indexing & Slicing (HIGH)
+
+- [ ] `slice()` - Slice tensor along dimension
+- [ ] `index_select()` - Select specific indices
+- [ ] `[]` operator - Bracket indexing (e.g., `tensor[0:2, :]`)
+- [ ] `narrow()` - Narrow a dimension
+
+**Why**: Access batches, specific samples, extract predictions.
+
+### 6. Concatenation & Stacking (HIGH)
+
+- [ ] `cat()` / `concat()` - Concatenate along existing dimension
+- [ ] `stack()` - Stack tensors along new dimension
+- [ ] `split()` - Split tensor into chunks
+- [ ] `chunk()` - Split into equal-sized chunks
+
+**Why**: Combine data batches, build datasets, split for mini-batches.
+
+### 7. Advanced Reductions (HIGH)
+
+- [ ] `max()` - Maximum value (with optional dimension)
+- [ ] `min()` - Minimum value
+- [ ] `argmax()` - Index of maximum value
+- [ ] `argmin()` - Index of minimum value
+- [ ] `sum()` with dimension - Sum along specific dimension (already have global
+      sum)
+- [ ] `mean()` with dimension - Mean along specific dimension
+
+**Why**: Model predictions, accuracy computation, batch statistics.
+
+### 8. Element-wise Math Operations (MEDIUM)
+
+- [ ] `pow()` - Raise to power
+- [ ] `sqrt()` - Square root
+- [ ] `exp()` - Exponential
+- [ ] `log()` - Natural logarithm
+- [ ] `abs()` - Absolute value
+- [ ] `neg()` - Negate (multiply by -1)
+- [ ] `clamp()` - Clamp values to range
+
+**Why**: Custom loss functions, normalization, numerical stability.
+
+### 9. Comparison Operations (MEDIUM)
+
+- [ ] `eq()` - Element-wise equality
+- [ ] `ne()` - Element-wise not-equal
+- [ ] `gt()` / `ge()` - Greater than / greater-or-equal
+- [ ] `lt()` / `le()` - Less than / less-or-equal
+- [ ] `all()` - Check if all elements are true
+- [ ] `any()` - Check if any element is true
+
+**Why**: Masking, filtering, conditional operations.
+
+### 10. Tensor Creation Utilities (MEDIUM)
+
+- [ ] `clone()` - Deep copy tensor
+- [ ] `randint()` - Random integers (for labels, indices)
+- [ ] `arange()` - Range of values
+- [ ] `linspace()` - Linearly spaced values
+- [ ] `eye()` - Identity matrix
+- [ ] `full()` - Fill with specific value
+
+**Why**: Data generation, initialization, testing.
+
+---
+
+## 📋 Future Methods (Lower Priority)
+
+These methods are useful but not critical for basic ML workflows.
+
+### Tensor Manipulation
+
+- [ ] `expand()` - Expand tensor to larger size
+- [ ] `repeat()` - Repeat tensor along dimensions
+- [ ] `tile()` - Tile tensor
+- [ ] `gather()` - Gather values along dimension
+- [ ] `scatter()` - Scatter values
+
+### Advanced Operations
+
+- [ ] Convolution operations (`conv1d`, `conv2d`, `conv3d`)
+- [ ] Pooling operations (`max_pool2d`, `avg_pool2d`)
+- [ ] Normalization (`batch_norm`, `layer_norm`)
+- [ ] Dropout operations
+- [ ] RNN/LSTM operations
+
+### Linear Algebra
+
+- [ ] `inverse()` - Matrix inverse
+- [ ] `svd()` - Singular value decomposition
+- [ ] `eig()` - Eigenvalues and eigenvectors
+- [ ] `qr()` - QR decomposition
+- [ ] `cholesky()` - Cholesky decomposition
+
+### Statistics
+
+- [ ] `std()` - Standard deviation
+- [ ] `var()` - Variance
+- [ ] `median()` - Median value
+- [ ] `mode()` - Most common value
+- [ ] `histogram()` - Compute histogram
+
+### Other Operations
+
+- [ ] `where()` - Conditional selection
+- [ ] `masked_select()` - Select with boolean mask
+- [ ] `nonzero()` - Indices of non-zero elements
+- [ ] `unique()` - Unique elements
+- [ ] `sort()` - Sort tensor values
+
+---
+
+## 🏗️ Implementation Strategy
+
+### Phase 2A: Shape & Autograd (Weeks 1-2)
+
+**Goal**: Enable basic model definition and forward passes
+
+1. Implement `reshape()`, `view()`, `unsqueeze()`, `squeeze()`
+2. Implement `flatten()`, `transpose()`
+3. Begin autograd implementation (C++ wrapper around PyTorch's autograd)
+
+### Phase 2B: Activations & Loss (Week 3)
+
+**Goal**: Enable model training
+
+1. Implement activation functions (`relu`, `sigmoid`, `tanh`, `softmax`)
+2. Implement loss functions (`mse_loss`, `cross_entropy`)
+3. Complete autograd (`backward()`, gradient tracking)
+
+### Phase 2C: Data Operations (Week 4)
+
+**Goal**: Enable real data loading and batching
+
+1. Implement indexing/slicing
+2. Implement `cat()`, `stack()`, `split()`
+3. Implement `max()`, `min()`, `argmax()`, `argmin()`
+
+### Phase 2D: Training Utilities (Week 5)
+
+**Goal**: Complete training loop support
+
+1. Implement element-wise math (`pow`, `sqrt`, `exp`, `log`)
+2. Implement comparison operations
+3. Implement tensor creation utilities (`clone`, `randint`, etc.)
+
+### Phase 3: Advanced Features (Future)
+
+- Convolution and pooling layers
+- Normalization layers
+- Recurrent operations
+- Advanced linear algebra
+
+---
+
+## 📊 Success Metrics
+
+**Phase 2 Complete When:**
+
+- ✅ Can define a simple feedforward neural network
+- ✅ Can perform forward pass with activations
+- ✅ Can compute loss
+- ✅ Can perform backward pass (compute gradients)
+- ✅ Can update weights (gradient descent step)
+- ✅ Can train on MNIST or similar dataset
+- ✅ Can achieve reasonable accuracy (>90% on MNIST)
+
+---
+
+## 🧪 Testing Strategy
+
+### Test Organization
+
+- **Unit Tests** (`test/unit/`) - Device-agnostic core functionality
+- **CPU Tests** (`test/cpu/`) - CPU-specific behavior
+- **MPS Tests** (`test/mps/`) - Apple Silicon GPU tests
+
+### Test Scripts
+
+- `pnpm test` - Run all tests (unit + cpu + mps)
+- `pnpm test:unit` - Run unit tests only
+- `pnpm test:cpu` - Run CPU tests only
+- `pnpm test:mps` - Run MPS tests only
+
+### Coverage Goals
+
+- All methods should have comprehensive tests
+- Test edge cases (empty tensors, single elements, large tensors)
+- Test device transfers (CPU ↔ MPS)
+- Test gradient computation for autograd methods
+- Test numerical accuracy against PyTorch
+
+---
+
+## 📝 Notes
+
+### Current Architecture
+
+- Clean modular structure: one C++ file per operation
+- Operations in `src/native/ops/` directory
+- Consistent TensorOps namespace pattern
+- Comprehensive test coverage (324 tests passing)
+
+### Development Guidelines
+
+1. Follow established extraction pattern for new methods
+2. Add both CPU and MPS tests for each method
+3. Ensure all tests pass before committing
+4. Document complex operations with comments
+5. Match PyTorch's API as closely as possible
+
+### PyTorch Compatibility
+
+- Use PyTorch's libtorch C++ API as backend
+- Match PyTorch's method signatures where possible
+- Follow PyTorch's broadcasting rules
+- Maintain PyTorch's device model (CPU/CUDA/MPS)
