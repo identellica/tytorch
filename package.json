@@ -16,7 +16,10 @@
     "build": "node-gyp rebuild && tsc",
     "build:native": "node-gyp rebuild",
     "build:ts": "tsc",
-    "test": "vitest run",
+    "test": "pnpm test:unit && pnpm test:cpu && pnpm test:mps",
+    "test:unit": "vitest run test/unit",
+    "test:cpu": "vitest run test/cpu",
+    "test:mps": "vitest run test/mps",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage"

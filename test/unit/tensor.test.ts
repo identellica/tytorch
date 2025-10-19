@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { torch, Tensor } from '../src/index.js';
+import { torch, Tensor } from '../../src/index.js';
 
 describe('Tensor Creation', () => {
   it('should create zeros tensor', () => {
