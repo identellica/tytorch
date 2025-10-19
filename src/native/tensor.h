@@ -31,6 +31,7 @@
 #include "ops/toArray.h"
 #include "ops/reshape.h"
 #include "ops/flatten.h"
+#include "ops/unsqueeze.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -87,6 +88,7 @@ private:
   // Shape operations
   Napi::Value Reshape(const Napi::CallbackInfo& info);
   Napi::Value Flatten(const Napi::CallbackInfo& info);
+  Napi::Value Unsqueeze(const Napi::CallbackInfo& info);
 };
 
 #endif

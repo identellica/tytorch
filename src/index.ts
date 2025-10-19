@@ -296,6 +296,20 @@ export class Tensor {
     }
   }
 
+  /**
+   * Add a dimension of size 1 at the specified position
+   * @param dim - Position where to add the dimension (can be negative)
+   * @returns Tensor with added dimension
+   * @example
+   * const a = torch.tensor([1, 2, 3]); // Shape: [3]
+   * const b = a.unsqueeze(0); // Shape: [1, 3] (add batch dimension)
+   * const c = a.unsqueeze(1); // Shape: [3, 1] (add column dimension)
+   * const d = a.unsqueeze(-1); // Shape: [3, 1] (negative indexing)
+   */
+  unsqueeze(dim: number): Tensor {
+    return new Tensor(this._native.unsqueeze(dim));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

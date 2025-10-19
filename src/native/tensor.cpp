@@ -49,6 +49,7 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     // Shape operations
     InstanceMethod("reshape", &Tensor::Reshape),
     InstanceMethod("flatten", &Tensor::Flatten),
+    InstanceMethod("unsqueeze", &Tensor::Unsqueeze),
   });
 
   constructor = Napi::Persistent(func);
@@ -241,4 +242,9 @@ Napi::Value Tensor::Reshape(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::Flatten(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/flatten.cpp
   return TensorOps::Flatten(this, info);
+}
+
+Napi::Value Tensor::Unsqueeze(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/unsqueeze.cpp
+  return TensorOps::Unsqueeze(this, info);
 }
