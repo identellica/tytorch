@@ -27,15 +27,15 @@
 #include "ops/shape.h"
 #include "ops/dtype.h"
 #include "ops/device.h"
-#include "ops/toString.h"
-#include "ops/toArray.h"
+#include "ops/to_string.h"
+#include "ops/to_array.h"
 #include "ops/reshape.h"
 #include "ops/flatten.h"
 #include "ops/unsqueeze.h"
 #include "ops/squeeze.h"
 #include "ops/transpose.h"
 #include "ops/permute.h"
-#include "ops/requiresGrad.h"
+#include "ops/requires_grad.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

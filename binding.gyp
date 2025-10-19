@@ -28,15 +28,15 @@
         "src/native/ops/shape.cpp",
         "src/native/ops/dtype.cpp",
         "src/native/ops/device.cpp",
-        "src/native/ops/toString.cpp",
-        "src/native/ops/toArray.cpp",
+        "src/native/ops/to_string.cpp",
+        "src/native/ops/to_array.cpp",
         "src/native/ops/reshape.cpp",
         "src/native/ops/flatten.cpp",
         "src/native/ops/unsqueeze.cpp",
         "src/native/ops/squeeze.cpp",
         "src/native/ops/transpose.cpp",
         "src/native/ops/permute.cpp",
-        "src/native/ops/requiresGrad.cpp"
+        "src/native/ops/requires_grad.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
