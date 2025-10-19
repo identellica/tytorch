@@ -483,6 +483,20 @@ export class Tensor {
     return new Tensor(this._native.sigmoid());
   }
 
+  /**
+   * Apply hyperbolic tangent (tanh) activation function
+   * Returns tanh(x) = (exp(x) - exp(-x)) / (exp(x) + exp(-x)) element-wise
+   * Outputs values in range (-1, 1)
+   * @returns New tensor with tanh applied
+   * @example
+   * const x = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0]);
+   * const y = x.tanh();
+   * console.log(y.toArray()); // [-0.964, -0.762, 0.0, 0.762, 0.964]
+   */
+  tanh(): Tensor {
+    return new Tensor(this._native.tanh());
+  }
+
   // ========== Conversion to JS ==========
 
   /**

@@ -6,18 +6,18 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 395 tests passing across 36 test files
+- 415 tests passing across 39 test files
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
-- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Autograd ✅ COMPLETE (all 6 utilities), Activations: `relu()` ✅, `sigmoid()` ✅ complete
+- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Autograd ✅ COMPLETE (all 6 utilities), Activations: `relu()` ✅, `sigmoid()` ✅, `tanh()` ✅ complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (39)
+## ✅ Completed Methods (40)
 
 ### Arithmetic Operations (8)
 
@@ -83,10 +83,11 @@
 - ✅ `detach()` - Detach tensor from computation graph
 - ✅ `no_grad()` - Context function to disable gradient tracking
 
-### Activation Functions (2)
+### Activation Functions (3)
 
 - ✅ `relu()` - ReLU activation function (max(0, x))
 - ✅ `sigmoid()` - Sigmoid activation function (σ(x) = 1 / (1 + exp(-x)))
+- ✅ `tanh()` - Hyperbolic tangent activation (tanh(x) = (exp(x) - exp(-x)) / (exp(x) + exp(-x)))
 
 ---
 
@@ -123,7 +124,7 @@ etc.
 
 - [x] `relu()` - ReLU activation (most common)
 - [x] `sigmoid()` - Sigmoid activation (σ(x) = 1 / (1 + exp(-x)))
-- [ ] `tanh()` - Hyperbolic tangent
+- [x] `tanh()` - Hyperbolic tangent
 - [ ] `softmax()` - Softmax (for classification)
 - [ ] `log_softmax()` - Log-softmax (numerically stable)
 
@@ -342,7 +343,7 @@ These methods are useful but not critical for basic ML workflows.
 - Clean modular structure: one C++ file per operation
 - Operations in `src/native/ops/` directory
 - Consistent TensorOps namespace pattern
-- Comprehensive test coverage (374 tests passing across 33 test files)
+- Comprehensive test coverage (415 tests passing across 39 test files)
 
 ### Development Guidelines
 
