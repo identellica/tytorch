@@ -13,12 +13,12 @@
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
 - Phase 2B (Autograd & Activations): ✅ COMPLETE - Autograd ✅ COMPLETE (all 6 utilities), Activations: `relu()` ✅, `sigmoid()` ✅, `tanh()` ✅, `softmax()` ✅, `log_softmax()` ✅ complete
-- Phase 2C (Loss Functions): 🚧 IN PROGRESS - `mse_loss()` ✅, `cross_entropy()` ✅ complete
+- Phase 2C (Loss Functions): 🚧 IN PROGRESS - `mse_loss()` ✅, `cross_entropy()` ✅, `nll_loss()` ✅ complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (44)
+## ✅ Completed Methods (45)
 
 ### Arithmetic Operations (8)
 
@@ -92,10 +92,11 @@
 - ✅ `softmax()` - Softmax activation with optional dim parameter (for classification)
 - ✅ `log_softmax()` - Log-softmax activation (numerically stable log(softmax(x)))
 
-### Loss Functions (2)
+### Loss Functions (3)
 
 - ✅ `mse_loss()` - Mean Squared Error loss (for regression)
 - ✅ `cross_entropy()` - Cross Entropy loss (for classification)
+- ✅ `nll_loss()` - Negative Log-Likelihood loss (for classification with log-probabilities)
 
 ---
 
@@ -142,7 +143,7 @@ etc.
 
 - [x] `mse_loss()` - Mean squared error (regression)
 - [x] `cross_entropy()` - Cross-entropy loss (classification)
-- [ ] `nll_loss()` - Negative log-likelihood
+- [x] `nll_loss()` - Negative log-likelihood
 - [ ] `binary_cross_entropy()` - Binary classification loss
 
 **Why**: Can't train without computing loss!
@@ -405,9 +406,10 @@ try {
 - [x] `softmax.cpp` ✅ Has try-catch
 - [x] `log_softmax.cpp` ✅ Has try-catch
 
-**Loss Functions (0/2 missing):**
+**Loss Functions (0/3 missing):**
 - [x] `mse_loss.cpp` ✅ Has try-catch
 - [x] `cross_entropy.cpp` ✅ Has try-catch
+- [x] `nll_loss.cpp` ✅ Has try-catch
 
 ### Fix Checklist
 

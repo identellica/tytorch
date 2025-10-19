@@ -40,25 +40,11 @@ tytorch/
 │           ├── sum.h/cpp             # Sum reduction
 │           └── mean.h/cpp            # Mean reduction
 ├── test/
-│   ├── cpu/                          # CPU device tests (ONE per operation)
-│   │   ├── add.test.ts
-│   │   ├── add_.test.ts
-│   │   ├── sub.test.ts
-│   │   ├── sub_.test.ts
-│   │   ├── mul.test.ts
-│   │   ├── mul_.test.ts
-│   │   ├── div.test.ts
-│   │   ├── div_.test.ts
-│   │   ├── matmul.test.ts
-│   │   ├── sum.test.ts
-│   │   └── mean.test.ts
-│   ├── mps/                          # MPS device tests (mirror CPU tests)
-│   │   └── [same structure as cpu/]
-│   ├── helpers/
-│   │   └── assertions.ts             # Test helper functions
-│   ├── tensor.test.ts                # General tensor tests
-│   ├── device.test.ts                # Device management tests
-│   └── dtype.test.ts                 # Data type tests
+│   ├── unit/                          # Unit/functional tests
+│   ├── cpu/                           # CPU device-specific tests
+│   ├── mps/                           # MPS device-specific tests
+│   └── helpers/
+│       └── assertions.ts              # Test helper functions
 ├── binding.gyp                       # Node-gyp build configuration
 ├── package.json                      # Project configuration (type: "module")
 └── tsconfig.json                     # TypeScript configuration
@@ -85,8 +71,9 @@ tytorch/
 - Header file: `src/native/ops/{operation}.h`
 - Implementation file: `src/native/ops/{operation}.cpp`
 
-**ONE test file per operation per device:**
+**THREE test files per operation (one per test suite):**
 
+- Unit tests: `test/unit/{operation}.test.ts`
 - CPU tests: `test/cpu/{operation}.test.ts`
 - MPS tests: `test/mps/{operation}.test.ts`
 
@@ -250,11 +237,17 @@ pnpm install
 # Build native code and TypeScript
 pnpm build
 
-# Run all tests
+# Run all test suites (unit + cpu + mps sequentially)
 pnpm test
 
+# Run individual test suites
+pnpm test:unit   # Unit tests only
+pnpm test:cpu    # CPU device tests only
+pnpm test:mps    # MPS device tests only
+
 # Run specific test file
-pnpm test test/cpu/add.test.ts
+pnpm test:unit test/unit/add.test.ts
+pnpm test:cpu test/cpu/add.test.ts
 
 # Clean build
 rm -rf build dist && pnpm build
@@ -284,14 +277,21 @@ rm -rf build dist && pnpm build
 - **MPS:** Apple Silicon GPU (available on this system)
 - **CUDA:** Not tested/available on this system
 
-## Current Test Status
+## Test Suite Organization
 
-- **Total Tests:** 284 passing
-- **Test Files:** 25 files
-- **Operations Completed:** 11/27
-  - 8 arithmetic operations (add, sub, mul, div + in-place variants)
-  - 1 matrix operation (matmul)
-  - 2 reduction operations (sum, mean)
+The project uses **three separate test suites** that run sequentially:
+
+1. **Unit Tests** (`pnpm test:unit`) - General functional tests in `test/unit/`
+2. **CPU Tests** (`pnpm test:cpu`) - CPU device-specific tests in `test/cpu/`
+3. **MPS Tests** (`pnpm test:mps`) - MPS device-specific tests in `test/mps/`
+
+**Running Tests:**
+- `pnpm test` runs all three suites sequentially
+- Each suite produces its own test report
+- When viewing output with `tail`, you'll only see the final suite's summary
+
+**Current Status:**
+See [TODO.md](./TODO.md) for the complete list of implemented methods and current progress
 
 ## Refactoring Workflow
 
@@ -303,10 +303,11 @@ rm -rf build dist && pnpm build
 6. Update `binding.gyp` to compile new .cpp file
 7. Build: `pnpm build`
 8. Verify existing tests pass: `pnpm test`
-9. Create `test/cpu/{operation}.test.ts`
-10. Create `test/mps/{operation}.test.ts`
-11. Run all tests: `pnpm test`
-12. Verify all tests pass
+9. Create `test/unit/{operation}.test.ts`
+10. Create `test/cpu/{operation}.test.ts`
+11. Create `test/mps/{operation}.test.ts`
+12. Run all tests: `pnpm test`
+13. Verify all tests pass
 
 ## Common Issues and Solutions
 

@@ -604,6 +604,40 @@ export class Tensor {
     return new Tensor(this._native.cross_entropy(target._native, weight?._native, reduction, ignore_index));
   }
 
+  /**
+   * Compute Negative Log-Likelihood loss
+   * Formula: -sum(target * log_probs)
+   * Used for classification when input is already log-probabilities (e.g., after log_softmax)
+   * @param target Target tensor with class indices (long dtype)
+   * @param weight Optional weight tensor for each class (1D tensor with size equal to number of classes)
+   * @param reduction Reduction mode: "mean" (default), "sum", or "none"
+   * @param ignore_index Optional class index to ignore in loss computation (default: -100)
+   * @returns Loss tensor (scalar if reduction is "mean" or "sum", tensor if "none")
+   * @example
+   * // NLL loss with log-probabilities
+   * const logits = torch.tensor([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3]]);
+   * const log_probs = logits.log_softmax(1);  // Apply log_softmax first
+   * const targets = torch.tensor([0, 1], { dtype: 'long' });
+   * const loss = log_probs.nll_loss(targets);
+   * console.log(loss.toArray());  // Scalar loss value
+   *
+   * // With class weights
+   * const weights = torch.tensor([1.0, 2.0, 1.0]);  // Weight class 1 more heavily
+   * const loss_weighted = log_probs.nll_loss(targets, weights);
+   *
+   * // With ignore_index
+   * const targets_with_ignore = torch.tensor([0, -100], { dtype: 'long' });  // Ignore second sample
+   * const loss_ignore = log_probs.nll_loss(targets_with_ignore, null, "mean", -100);
+   */
+  nll_loss(
+    target: Tensor,
+    weight: Tensor | null = null,
+    reduction: "mean" | "sum" | "none" = "mean",
+    ignore_index: number = -100
+  ): Tensor {
+    return new Tensor(this._native.nll_loss(target._native, weight?._native, reduction, ignore_index));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

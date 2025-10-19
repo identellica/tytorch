@@ -47,6 +47,7 @@
 #include "ops/log_softmax.h"
 #include "ops/mse_loss.h"
 #include "ops/cross_entropy.h"
+#include "ops/nll_loss.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -126,6 +127,7 @@ private:
   // Loss functions
   Napi::Value MseLoss(const Napi::CallbackInfo& info);
   Napi::Value CrossEntropy(const Napi::CallbackInfo& info);
+  Napi::Value NllLoss(const Napi::CallbackInfo& info);
 };
 
 #endif
