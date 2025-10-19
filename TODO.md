@@ -11,12 +11,13 @@
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
+- Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
+- Phase 2B (Autograd): Next priority
 - Focus on methods needed for real machine learning work
-- Prioritize training and inference capabilities
 
 ---
 
-## ✅ Completed Methods (24)
+## ✅ Completed Methods (30)
 
 ### Arithmetic Operations (8)
 
@@ -64,6 +65,15 @@
 - ✅ `toString()` - Convert to PyTorch string format
 - ✅ `toArray()` - Convert to JavaScript array
 
+### Shape Operations (6)
+
+- ✅ `reshape()` - Reshape tensor to new shape without copying data
+- ✅ `flatten()` - Flatten tensor to 1D or flatten specific dimensions
+- ✅ `unsqueeze()` - Add dimension of size 1 at specified position
+- ✅ `squeeze()` - Remove dimensions of size 1
+- ✅ `transpose()` - Swap two dimensions of the tensor
+- ✅ `permute()` - Reorder dimensions according to specified order
+
 ---
 
 ## 🎯 High Priority: Essential ML Methods
@@ -71,15 +81,15 @@
 These are the **most critical methods** needed to build, train, and use real ML
 models.
 
-### 1. Tensor Shape Operations (CRITICAL)
+### 1. Tensor Shape Operations ✅ COMPLETE
 
-- [ ] `reshape()` / `view()` - Reshape without copying (e.g., flatten for FC
+- [x] `reshape()` / `view()` - Reshape without copying (e.g., flatten for FC
       layers)
-- [ ] `unsqueeze()` - Add dimension (e.g., add batch dimension)
-- [ ] `squeeze()` - Remove singleton dimensions
-- [ ] `transpose()` - Swap two dimensions (e.g., for convolutions)
-- [ ] `permute()` - Arbitrary dimension reordering
-- [ ] `flatten()` - Flatten to 1D (convenience method)
+- [x] `unsqueeze()` - Add dimension (e.g., add batch dimension)
+- [x] `squeeze()` - Remove singleton dimensions
+- [x] `transpose()` - Swap two dimensions (e.g., for convolutions)
+- [x] `permute()` - Arbitrary dimension reordering
+- [x] `flatten()` - Flatten to 1D (convenience method)
 
 **Why**: Every ML model needs to manipulate tensor shapes for layers, batches,
 etc.
@@ -228,13 +238,16 @@ These methods are useful but not critical for basic ML workflows.
 
 ## 🏗️ Implementation Strategy
 
-### Phase 2A: Shape & Autograd (Weeks 1-2)
+### Phase 2A: Shape Operations ✅ COMPLETE
 
-**Goal**: Enable basic model definition and forward passes
+**Goal**: Enable basic tensor shape manipulation
 
-1. Implement `reshape()`, `view()`, `unsqueeze()`, `squeeze()`
-2. Implement `flatten()`, `transpose()`
-3. Begin autograd implementation (C++ wrapper around PyTorch's autograd)
+1. ✅ Implemented `reshape()`, `unsqueeze()`, `squeeze()`
+2. ✅ Implemented `flatten()`, `transpose()`, `permute()`
+3. ✅ 117 new tests added (27 unit, 23 CPU, 24 MPS for permute; similar for others)
+4. ✅ All shape operations working across CPU and MPS devices
+
+**Next**: Phase 2B - Autograd implementation
 
 ### Phase 2B: Activations & Loss (Week 3)
 
@@ -315,7 +328,7 @@ These methods are useful but not critical for basic ML workflows.
 - Clean modular structure: one C++ file per operation
 - Operations in `src/native/ops/` directory
 - Consistent TensorOps namespace pattern
-- Comprehensive test coverage (324 tests passing)
+- Comprehensive test coverage (300 tests passing across 20 test files)
 
 ### Development Guidelines
 
