@@ -33,6 +33,7 @@
 #include "ops/flatten.h"
 #include "ops/unsqueeze.h"
 #include "ops/squeeze.h"
+#include "ops/transpose.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -91,6 +92,7 @@ private:
   Napi::Value Flatten(const Napi::CallbackInfo& info);
   Napi::Value Unsqueeze(const Napi::CallbackInfo& info);
   Napi::Value Squeeze(const Napi::CallbackInfo& info);
+  Napi::Value Transpose(const Napi::CallbackInfo& info);
 };
 
 #endif

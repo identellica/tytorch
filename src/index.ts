@@ -327,6 +327,21 @@ export class Tensor {
     return new Tensor(this._native.squeeze(dim));
   }
 
+  /**
+   * Swap two dimensions of the tensor
+   * @param dim0 - First dimension to swap
+   * @param dim1 - Second dimension to swap
+   * @returns Tensor with swapped dimensions
+   * @example
+   * const a = torch.ones([2, 3, 4]); // Shape: [2, 3, 4]
+   * const b = a.transpose(0, 1); // Shape: [3, 2, 4] (swap dims 0 and 1)
+   * const c = a.transpose(1, 2); // Shape: [2, 4, 3] (swap dims 1 and 2)
+   * const d = a.transpose(-1, -2); // Shape: [2, 4, 3] (negative indexing)
+   */
+  transpose(dim0: number, dim1: number): Tensor {
+    return new Tensor(this._native.transpose(dim0, dim1));
+  }
+
   // ========== Conversion to JS ==========
 
   /**
