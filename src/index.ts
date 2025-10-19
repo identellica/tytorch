@@ -426,6 +426,21 @@ export class Tensor {
     return new Tensor(gradNative);
   }
 
+  /**
+   * Clear the gradient by setting it to None
+   * This is typically called before computing new gradients in training loops
+   * @example
+   * const x = torch.tensor([1.0, 2.0], { requires_grad: true });
+   * const y = x.mul(2);
+   * y.sum().backward();
+   * console.log(x.grad); // Tensor with gradients
+   * x.zeroGrad();
+   * console.log(x.grad); // null
+   */
+  zeroGrad(): void {
+    this._native.zeroGrad();
+  }
+
   // ========== Activation Functions ==========
 
   /**

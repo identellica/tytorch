@@ -6,7 +6,7 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 333 tests passing
+- 343 tests passing
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
@@ -17,7 +17,7 @@
 
 ---
 
-## ✅ Completed Methods (35)
+## ✅ Completed Methods (36)
 
 ### Arithmetic Operations (8)
 
@@ -74,11 +74,12 @@
 - ✅ `transpose()` - Swap two dimensions of the tensor
 - ✅ `permute()` - Reorder dimensions according to specified order
 
-### Autograd Operations (4)
+### Autograd Operations (5)
 
 - ✅ `requires_grad` - Property to mark tensors for gradient tracking
 - ✅ `backward()` - Compute gradients via backpropagation
 - ✅ `grad` - Property to access computed gradients
+- ✅ `zero_grad()` - Clear gradients (sets grad to None)
 - ✅ `relu()` - ReLU activation function (max(0, x))
 
 ---
@@ -106,7 +107,7 @@ etc.
 - [x] `requires_grad` property - Mark tensors for gradient tracking
 - [x] `backward()` - Compute gradients via backpropagation
 - [x] `grad` property - Access computed gradients
-- [ ] `zero_grad()` - Clear gradients (sets grad to None)
+- [x] `zero_grad()` - Clear gradients (sets grad to None)
 - [ ] `detach()` - Detach from computation graph
 - [ ] `no_grad()` context - Disable gradient tracking
 
@@ -335,7 +336,7 @@ These methods are useful but not critical for basic ML workflows.
 - Clean modular structure: one C++ file per operation
 - Operations in `src/native/ops/` directory
 - Consistent TensorOps namespace pattern
-- Comprehensive test coverage (333 tests passing across 24 test files)
+- Comprehensive test coverage (343 tests passing across 27 test files)
 
 ### Development Guidelines
 
