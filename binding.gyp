@@ -32,7 +32,8 @@
         "src/native/ops/toArray.cpp",
         "src/native/ops/reshape.cpp",
         "src/native/ops/flatten.cpp",
-        "src/native/ops/unsqueeze.cpp"
+        "src/native/ops/unsqueeze.cpp",
+        "src/native/ops/squeeze.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

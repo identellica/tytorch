@@ -310,6 +310,23 @@ export class Tensor {
     return new Tensor(this._native.unsqueeze(dim));
   }
 
+  /**
+   * Remove dimensions of size 1 from the tensor
+   * @param dim - Optional dimension to squeeze. If not provided, removes all dimensions of size 1
+   * @returns Tensor with singleton dimensions removed
+   * @example
+   * const a = torch.ones([1, 3, 1, 4]); // Shape: [1, 3, 1, 4]
+   * const b = a.squeeze(); // Shape: [3, 4] (remove all singleton dimensions)
+   * const c = a.squeeze(0); // Shape: [3, 1, 4] (remove only dimension 0)
+   * const d = a.squeeze(2); // Shape: [1, 3, 4] (remove only dimension 2)
+   */
+  squeeze(dim?: number): Tensor {
+    if (dim === undefined) {
+      return new Tensor(this._native.squeeze());
+    }
+    return new Tensor(this._native.squeeze(dim));
+  }
+
   // ========== Conversion to JS ==========
 
   /**
