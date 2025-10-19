@@ -6,18 +6,18 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 374 tests passing
+- 395 tests passing across 36 test files
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
-- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Autograd ✅ COMPLETE (all 6 utilities), `relu()` ✅ complete
+- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Autograd ✅ COMPLETE (all 6 utilities), Activations: `relu()` ✅, `sigmoid()` ✅ complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (38)
+## ✅ Completed Methods (39)
 
 ### Arithmetic Operations (8)
 
@@ -74,7 +74,7 @@
 - ✅ `transpose()` - Swap two dimensions of the tensor
 - ✅ `permute()` - Reorder dimensions according to specified order
 
-### Autograd Operations (7)
+### Autograd Operations (6)
 
 - ✅ `requires_grad` - Property to mark tensors for gradient tracking
 - ✅ `backward()` - Compute gradients via backpropagation
@@ -82,7 +82,11 @@
 - ✅ `zero_grad()` - Clear gradients (sets grad to None)
 - ✅ `detach()` - Detach tensor from computation graph
 - ✅ `no_grad()` - Context function to disable gradient tracking
+
+### Activation Functions (2)
+
 - ✅ `relu()` - ReLU activation function (max(0, x))
+- ✅ `sigmoid()` - Sigmoid activation function (σ(x) = 1 / (1 + exp(-x)))
 
 ---
 
@@ -118,7 +122,7 @@ etc.
 ### 3. Activation Functions (CRITICAL)
 
 - [x] `relu()` - ReLU activation (most common)
-- [ ] `sigmoid()` - Sigmoid activation
+- [x] `sigmoid()` - Sigmoid activation (σ(x) = 1 / (1 + exp(-x)))
 - [ ] `tanh()` - Hyperbolic tangent
 - [ ] `softmax()` - Softmax (for classification)
 - [ ] `log_softmax()` - Log-softmax (numerically stable)

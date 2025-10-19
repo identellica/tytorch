@@ -64,6 +64,7 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
 
     // Activation functions
     InstanceMethod("relu", &Tensor::Relu),
+    InstanceMethod("sigmoid", &Tensor::Sigmoid),
   });
 
   constructor = Napi::Persistent(func);
@@ -325,4 +326,9 @@ Napi::Value Tensor::Detach(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::Relu(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/relu.cpp
   return TensorOps::Relu(this, info);
+}
+
+Napi::Value Tensor::Sigmoid(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/sigmoid.cpp
+  return TensorOps::Sigmoid(this, info);
 }

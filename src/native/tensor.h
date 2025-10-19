@@ -41,6 +41,7 @@
 #include "ops/zero_grad.h"
 #include "ops/detach.h"
 #include "ops/relu.h"
+#include "ops/sigmoid.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -112,6 +113,7 @@ private:
 
   // Activation functions
   Napi::Value Relu(const Napi::CallbackInfo& info);
+  Napi::Value Sigmoid(const Napi::CallbackInfo& info);
 };
 
 #endif

@@ -470,6 +470,19 @@ export class Tensor {
     return new Tensor(this._native.relu());
   }
 
+  /**
+   * Apply sigmoid activation function
+   * Returns σ(x) = 1 / (1 + exp(-x)) element-wise
+   * @returns New tensor with sigmoid applied
+   * @example
+   * const x = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0]);
+   * const y = x.sigmoid();
+   * console.log(y.toArray()); // [0.119, 0.269, 0.5, 0.731, 0.881]
+   */
+  sigmoid(): Tensor {
+    return new Tensor(this._native.sigmoid());
+  }
+
   // ========== Conversion to JS ==========
 
   /**
