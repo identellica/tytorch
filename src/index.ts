@@ -342,6 +342,21 @@ export class Tensor {
     return new Tensor(this._native.transpose(dim0, dim1));
   }
 
+  /**
+   * Reorder dimensions of the tensor
+   * @param dims - Array of dimension indices in the desired order
+   * @returns Tensor with reordered dimensions
+   * @example
+   * const a = torch.ones([2, 3, 4]); // Shape: [2, 3, 4]
+   * const b = a.permute([2, 0, 1]); // Shape: [4, 2, 3] (reorder to [dim2, dim0, dim1])
+   * const c = a.permute([0, 2, 1]); // Shape: [2, 4, 3] (swap last two dims)
+   * const d = torch.ones([8, 10, 3, 256]); // Batch, sequence, heads, features
+   * const e = d.permute([0, 2, 1, 3]); // [8, 3, 10, 256] (rearrange for attention)
+   */
+  permute(dims: number[]): Tensor {
+    return new Tensor(this._native.permute(dims));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

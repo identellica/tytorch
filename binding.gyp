@@ -34,7 +34,8 @@
         "src/native/ops/flatten.cpp",
         "src/native/ops/unsqueeze.cpp",
         "src/native/ops/squeeze.cpp",
-        "src/native/ops/transpose.cpp"
+        "src/native/ops/transpose.cpp",
+        "src/native/ops/permute.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
