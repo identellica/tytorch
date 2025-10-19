@@ -1,0 +1,173 @@
+import { describe, it, expect } from 'vitest';
+import { torch } from '../../src/index.js';
+import { expectTensorValues, expectDevice } from '../helpers/assertions.js';
+
+describe('CPU: flatten', () => {
+  describe('Basic Flattening', () => {
+    it('should flatten 1D tensor (no-op) on CPU', () => {
+      const a = torch.tensor([1, 2, 3, 4, 5, 6], { device: 'cpu' });
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([6]);
+      expectTensorValues(result, [1, 2, 3, 4, 5, 6]);
+    });
+
+    it('should flatten 2D tensor to 1D', () => {
+      const a = torch.ones([2, 3], { device: 'cpu' });
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([6]);
+      expectTensorValues(result, [1, 1, 1, 1, 1, 1]);
+    });
+
+    it('should flatten 3D tensor to 1D', () => {
+      const a = torch.ones([2, 3, 4], { device: 'cpu' });
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([24]);
+    });
+
+    it('should flatten 4D tensor to 1D', () => {
+      const a = torch.ones([2, 2, 2, 2], { device: 'cpu' });
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([16]);
+    });
+  });
+
+  describe('Partial Flattening', () => {
+    it('should flatten from dimension 1 onwards', () => {
+      const a = torch.ones([2, 3, 4], { device: 'cpu' });
+      const result = a.flatten(1);
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([2, 12]);
+    });
+
+    it('should flatten from dimension 0 to 1', () => {
+      const a = torch.ones([2, 3, 4], { device: 'cpu' });
+      const result = a.flatten(0, 1);
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([6, 4]);
+    });
+
+    it('should flatten from dimension 1 to 2', () => {
+      const a = torch.ones([2, 3, 4], { device: 'cpu' });
+      const result = a.flatten(1, 2);
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([2, 12]);
+    });
+
+    it('should flatten middle dimensions', () => {
+      const a = torch.ones([2, 3, 4, 5], { device: 'cpu' });
+      const result = a.flatten(1, 2);
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([2, 12, 5]);
+    });
+  });
+
+  describe('Data Integrity', () => {
+    it('should preserve values after flattening', () => {
+      const a = torch.tensor([10, 20, 30, 40, 50, 60], { device: 'cpu' });
+      const b = a.reshape([2, 3]);
+      const result = b.flatten();
+
+      expectTensorValues(result, [10, 20, 30, 40, 50, 60]);
+    });
+
+    it('should preserve negative values', () => {
+      const a = torch.tensor([-1, -2, -3, -4], { device: 'cpu' });
+      const b = a.reshape([2, 2]);
+      const result = b.flatten();
+
+      expectTensorValues(result, [-1, -2, -3, -4]);
+    });
+
+    it('should preserve decimal values', () => {
+      const a = torch.tensor([1.5, 2.5, 3.5, 4.5], { device: 'cpu' });
+      const b = a.reshape([2, 2]);
+      const result = b.flatten();
+
+      expectTensorValues(result, [1.5, 2.5, 3.5, 4.5]);
+    });
+
+    it('should preserve zeros', () => {
+      const a = torch.zeros([6], { device: 'cpu' });
+      const b = a.reshape([2, 3]);
+      const result = b.flatten();
+
+      expectTensorValues(result, [0, 0, 0, 0, 0, 0]);
+    });
+
+    it('should preserve order when partially flattening', () => {
+      const a = torch.tensor([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], { device: 'cpu' });
+      const b = a.reshape([2, 2, 3]);
+      const result = b.flatten(1);
+
+      expect(result.shape).toEqual([2, 6]);
+      expectTensorValues(result, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    });
+  });
+
+  describe('After CPU Operations', () => {
+    it('should flatten after CPU arithmetic', () => {
+      const a = torch.ones([2, 3], { device: 'cpu' }).mul(5);
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([6]);
+      expectTensorValues(result, [5, 5, 5, 5, 5, 5]);
+    });
+
+    it('should flatten after chained operations', () => {
+      const a = torch.ones([2, 3], { device: 'cpu' }).mul(2).add(3);
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expectTensorValues(result, [5, 5, 5, 5, 5, 5]);
+    });
+  });
+
+  describe('Chaining', () => {
+    it('should chain flatten with CPU operations', () => {
+      const a = torch.tensor([1, 2, 3, 4], { device: 'cpu' });
+      const result = a.reshape([2, 2]).flatten().mul(2);
+
+      expectDevice(result, 'cpu');
+      expectTensorValues(result, [2, 4, 6, 8]);
+    });
+
+    it('should chain flatten with reshape', () => {
+      const a = torch.tensor([1, 2, 3, 4, 5, 6, 7, 8], { device: 'cpu' });
+      const result = a.reshape([2, 2, 2]).flatten().reshape([4, 2]);
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([4, 2]);
+    });
+  });
+
+  describe('Edge Cases', () => {
+    it('should handle single element tensor', () => {
+      const a = torch.tensor([42], { device: 'cpu' });
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([1]);
+    });
+
+    it('should handle large tensors', () => {
+      const a = torch.ones([10, 10], { device: 'cpu' });
+      const result = a.flatten();
+
+      expectDevice(result, 'cpu');
+      expect(result.shape).toEqual([100]);
+    });
+  });
+});

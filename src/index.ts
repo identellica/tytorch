@@ -276,6 +276,26 @@ export class Tensor {
     return new Tensor(this._native.reshape(shape));
   }
 
+  /**
+   * Flatten tensor to 1D or flatten specified dimensions
+   * @param start_dim - First dimension to flatten (default: 0)
+   * @param end_dim - Last dimension to flatten (default: -1, meaning last dimension)
+   * @returns Flattened tensor
+   * @example
+   * const a = torch.ones([2, 3, 4]);
+   * const b = a.flatten(); // Shape: [24]
+   * const c = a.flatten(1); // Shape: [2, 12] (flatten from dim 1 onwards)
+   */
+  flatten(start_dim?: number, end_dim?: number): Tensor {
+    if (start_dim === undefined && end_dim === undefined) {
+      return new Tensor(this._native.flatten());
+    } else if (end_dim === undefined) {
+      return new Tensor(this._native.flatten(start_dim));
+    } else {
+      return new Tensor(this._native.flatten(start_dim, end_dim));
+    }
+  }
+
   // ========== Conversion to JS ==========
 
   /**

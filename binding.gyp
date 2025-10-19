@@ -30,7 +30,8 @@
         "src/native/ops/device.cpp",
         "src/native/ops/toString.cpp",
         "src/native/ops/toArray.cpp",
-        "src/native/ops/reshape.cpp"
+        "src/native/ops/reshape.cpp",
+        "src/native/ops/flatten.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
