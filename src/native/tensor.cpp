@@ -66,6 +66,7 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     InstanceMethod("relu", &Tensor::Relu),
     InstanceMethod("sigmoid", &Tensor::Sigmoid),
     InstanceMethod("tanh", &Tensor::Tanh),
+    InstanceMethod("softmax", &Tensor::Softmax),
   });
 
   constructor = Napi::Persistent(func);
@@ -337,4 +338,9 @@ Napi::Value Tensor::Sigmoid(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::Tanh(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/tanh.cpp
   return TensorOps::Tanh(this, info);
+}
+
+Napi::Value Tensor::Softmax(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/softmax.cpp
+  return TensorOps::Softmax(this, info);
 }

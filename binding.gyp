@@ -44,7 +44,8 @@
         "src/native/ops/no_grad.cpp",
         "src/native/ops/relu.cpp",
         "src/native/ops/sigmoid.cpp",
-        "src/native/ops/tanh.cpp"
+        "src/native/ops/tanh.cpp",
+        "src/native/ops/softmax.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

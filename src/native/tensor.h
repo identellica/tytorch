@@ -43,6 +43,7 @@
 #include "ops/relu.h"
 #include "ops/sigmoid.h"
 #include "ops/tanh.h"
+#include "ops/softmax.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -116,6 +117,7 @@ private:
   Napi::Value Relu(const Napi::CallbackInfo& info);
   Napi::Value Sigmoid(const Napi::CallbackInfo& info);
   Napi::Value Tanh(const Napi::CallbackInfo& info);
+  Napi::Value Softmax(const Napi::CallbackInfo& info);
 };
 
 #endif

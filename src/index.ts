@@ -497,6 +497,29 @@ export class Tensor {
     return new Tensor(this._native.tanh());
   }
 
+  /**
+   * Apply softmax activation function along a dimension
+   * Normalizes values to a probability distribution that sums to 1
+   * Formula: softmax(x_i) = exp(x_i) / sum(exp(x_j)) for all j in dimension
+   * Commonly used for multi-class classification output layers
+   * @param dim Dimension along which to apply softmax (default: -1, last dimension)
+   * @returns New tensor with softmax applied
+   * @example
+   * // Classification logits for 2 samples, 3 classes
+   * const logits = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]);
+   * const probs = logits.softmax();  // Default dim=-1 (across classes)
+   * console.log(probs.toArray());
+   * // [[0.09, 0.24, 0.67], [0.09, 0.24, 0.67]]
+   * // Each row sums to 1.0
+   *
+   * @example
+   * // Apply across different dimension
+   * const probs_dim0 = logits.softmax(0);  // Across batch dimension
+   */
+  softmax(dim: number = -1): Tensor {
+    return new Tensor(this._native.softmax(dim));
+  }
+
   // ========== Conversion to JS ==========
 
   /**
