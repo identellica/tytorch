@@ -426,6 +426,21 @@ export class Tensor {
     return new Tensor(gradNative);
   }
 
+  // ========== Activation Functions ==========
+
+  /**
+   * Apply ReLU (Rectified Linear Unit) activation function
+   * Returns max(0, x) element-wise
+   * @returns New tensor with ReLU applied
+   * @example
+   * const x = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0]);
+   * const y = x.relu();
+   * console.log(y.toArray()); // [0.0, 0.0, 0.0, 1.0, 2.0]
+   */
+  relu(): Tensor {
+    return new Tensor(this._native.relu());
+  }
+
   // ========== Conversion to JS ==========
 
   /**

@@ -59,6 +59,9 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     InstanceMethod("setRequiresGrad", &Tensor::SetRequiresGrad),
     InstanceMethod("backward", &Tensor::Backward),
     InstanceMethod("getGrad", &Tensor::GetGrad),
+
+    // Activation functions
+    InstanceMethod("relu", &Tensor::Relu),
   });
 
   constructor = Napi::Persistent(func);
@@ -304,4 +307,10 @@ Napi::Value Tensor::Backward(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::GetGrad(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/grad.cpp
   return TensorOps::GetGrad(this, info);
+}
+
+// Activation functions
+Napi::Value Tensor::Relu(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/relu.cpp
+  return TensorOps::Relu(this, info);
 }

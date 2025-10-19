@@ -38,6 +38,7 @@
 #include "ops/requires_grad.h"
 #include "ops/backward.h"
 #include "ops/grad.h"
+#include "ops/relu.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -104,6 +105,9 @@ private:
   Napi::Value SetRequiresGrad(const Napi::CallbackInfo& info);
   Napi::Value Backward(const Napi::CallbackInfo& info);
   Napi::Value GetGrad(const Napi::CallbackInfo& info);
+
+  // Activation functions
+  Napi::Value Relu(const Napi::CallbackInfo& info);
 };
 
 #endif
