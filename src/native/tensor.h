@@ -35,6 +35,7 @@
 #include "ops/squeeze.h"
 #include "ops/transpose.h"
 #include "ops/permute.h"
+#include "ops/requiresGrad.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -95,6 +96,10 @@ private:
   Napi::Value Squeeze(const Napi::CallbackInfo& info);
   Napi::Value Transpose(const Napi::CallbackInfo& info);
   Napi::Value Permute(const Napi::CallbackInfo& info);
+
+  // Autograd operations
+  Napi::Value GetRequiresGrad(const Napi::CallbackInfo& info);
+  Napi::Value SetRequiresGrad(const Napi::CallbackInfo& info);
 };
 
 #endif

@@ -26,6 +26,7 @@ export type Device = 'cpu' | 'cuda' | 'mps' | `cuda:${number}` | `mps:${number}`
 export interface TensorOptions {
   dtype?: Dtype;
   device?: Device;
+  requires_grad?: boolean;
 }
 
 /**
@@ -357,6 +358,35 @@ export class Tensor {
     return new Tensor(this._native.permute(dims));
   }
 
+  // ========== Autograd Properties ==========
+
+  /**
+   * Get whether this tensor requires gradient computation
+   * @returns true if this tensor tracks gradients, false otherwise
+   * @example
+   * const t = torch.tensor([1, 2, 3]);
+   * console.log(t.requires_grad); // false
+   *
+   * const t2 = torch.tensor([1, 2, 3], { requires_grad: true });
+   * console.log(t2.requires_grad); // true
+   */
+  get requires_grad(): boolean {
+    return this._native.getRequiresGrad();
+  }
+
+  /**
+   * Set whether this tensor requires gradient computation
+   * This modifies the tensor in-place
+   * @param value - true to enable gradient tracking, false to disable
+   * @example
+   * const t = torch.tensor([1, 2, 3]);
+   * t.requires_grad = true;
+   * console.log(t.requires_grad); // true
+   */
+  set requires_grad(value: boolean) {
+    this._native.setRequiresGrad(value);
+  }
+
   // ========== Conversion to JS ==========
 
   /**
@@ -395,7 +425,13 @@ export namespace torch {
     const result = native.zeros(shape);
     const tensor = new Tensor(result);
     if (options) {
-      return tensor.to(options);
+      // Extract requires_grad separately since .to() doesn't handle it
+      const { requires_grad, ...toOptions } = options;
+      const converted = Object.keys(toOptions).length > 0 ? tensor.to(toOptions) : tensor;
+      if (requires_grad !== undefined) {
+        converted.requires_grad = requires_grad;
+      }
+      return converted;
     }
     return tensor;
   }
@@ -407,7 +443,13 @@ export namespace torch {
     const result = native.ones(shape);
     const tensor = new Tensor(result);
     if (options) {
-      return tensor.to(options);
+      // Extract requires_grad separately since .to() doesn't handle it
+      const { requires_grad, ...toOptions } = options;
+      const converted = Object.keys(toOptions).length > 0 ? tensor.to(toOptions) : tensor;
+      if (requires_grad !== undefined) {
+        converted.requires_grad = requires_grad;
+      }
+      return converted;
     }
     return tensor;
   }

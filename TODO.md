@@ -12,12 +12,12 @@
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
-- Phase 2B (Autograd): Next priority
+- Phase 2B (Autograd): 🚧 IN PROGRESS - `requires_grad` property complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (30)
+## ✅ Completed Methods (31)
 
 ### Arithmetic Operations (8)
 
@@ -74,6 +74,10 @@
 - ✅ `transpose()` - Swap two dimensions of the tensor
 - ✅ `permute()` - Reorder dimensions according to specified order
 
+### Autograd Properties (1)
+
+- ✅ `requires_grad` - Property to mark tensors for gradient tracking
+
 ---
 
 ## 🎯 High Priority: Essential ML Methods
@@ -96,7 +100,7 @@ etc.
 
 ### 2. Autograd / Gradient Computation (CRITICAL)
 
-- [ ] `requires_grad` property - Mark tensors for gradient tracking
+- [x] `requires_grad` property - Mark tensors for gradient tracking
 - [ ] `backward()` - Compute gradients via backpropagation
 - [ ] `grad` property - Access computed gradients
 - [ ] `zero_grad()` / `zero_()` - Clear gradients
@@ -328,7 +332,7 @@ These methods are useful but not critical for basic ML workflows.
 - Clean modular structure: one C++ file per operation
 - Operations in `src/native/ops/` directory
 - Consistent TensorOps namespace pattern
-- Comprehensive test coverage (300 tests passing across 20 test files)
+- Comprehensive test coverage (316 tests passing across 21 test files)
 
 ### Development Guidelines
 

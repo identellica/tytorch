@@ -53,6 +53,10 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     InstanceMethod("squeeze", &Tensor::Squeeze),
     InstanceMethod("transpose", &Tensor::Transpose),
     InstanceMethod("permute", &Tensor::Permute),
+
+    // Autograd operations
+    InstanceMethod("getRequiresGrad", &Tensor::GetRequiresGrad),
+    InstanceMethod("setRequiresGrad", &Tensor::SetRequiresGrad),
   });
 
   constructor = Napi::Persistent(func);
@@ -111,6 +115,18 @@ Tensor::Tensor(const Napi::CallbackInfo& info) : Napi::ObjectWrap<Tensor>(info) 
     }
 
     this->tensor = torch::from_blob(data.data(), {static_cast<int64_t>(data.size())}, torch::kFloat32).clone().to(options);
+
+    // Set requires_grad after tensor creation (cannot be set in TensorOptions)
+    if (info.Length() > 1 && info[1].IsObject()) {
+      Napi::Object opts = info[1].As<Napi::Object>();
+      if (opts.Has("requires_grad")) {
+        Napi::Value requires_grad_val = opts.Get("requires_grad");
+        if (requires_grad_val.IsBoolean()) {
+          bool requires_grad = requires_grad_val.As<Napi::Boolean>().Value();
+          this->tensor.set_requires_grad(requires_grad);
+        }
+      }
+    }
   } else {
     // Default: empty tensor
     this->tensor = torch::Tensor();
@@ -265,4 +281,15 @@ Napi::Value Tensor::Transpose(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::Permute(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/permute.cpp
   return TensorOps::Permute(this, info);
+}
+
+// Autograd operations
+Napi::Value Tensor::GetRequiresGrad(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/requiresGrad.cpp
+  return TensorOps::GetRequiresGrad(this, info);
+}
+
+Napi::Value Tensor::SetRequiresGrad(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/requiresGrad.cpp
+  return TensorOps::SetRequiresGrad(this, info);
 }
