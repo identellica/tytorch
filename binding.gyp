@@ -17,7 +17,13 @@
         "src/native/ops/matmul.cpp",
         "src/native/ops/sum.cpp",
         "src/native/ops/mean.cpp",
-        "src/native/ops/cpu.cpp"
+        "src/native/ops/cpu.cpp",
+        "src/native/ops/cuda.cpp",
+        "src/native/ops/mps.cpp",
+        "src/native/ops/float.cpp",
+        "src/native/ops/double.cpp",
+        "src/native/ops/int.cpp",
+        "src/native/ops/long.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",

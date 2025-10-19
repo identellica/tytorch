@@ -325,50 +325,32 @@ Napi::Value Tensor::Cpu(const Napi::CallbackInfo& info) {
 }
 
 Napi::Value Tensor::Cuda(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  if (!torch::cuda::is_available()) {
-    Napi::Error::New(env, "CUDA is not available").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  torch::Tensor result = this->tensor.cuda();
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/cuda.cpp
+  return TensorOps::Cuda(this, info);
 }
 
 Napi::Value Tensor::Mps(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  if (!torch::mps::is_available()) {
-    Napi::Error::New(env, "MPS is not available").ThrowAsJavaScriptException();
-    return env.Null();
-  }
-
-  torch::Tensor result = this->tensor.to(torch::kMPS);
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/mps.cpp
+  return TensorOps::Mps(this, info);
 }
 
 // Dtype shortcuts
 Napi::Value Tensor::Float(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-  torch::Tensor result = this->tensor.to(torch::kFloat32);
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/float.cpp
+  return TensorOps::Float(this, info);
 }
 
 Napi::Value Tensor::Double(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-  torch::Tensor result = this->tensor.to(torch::kFloat64);
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/double.cpp
+  return TensorOps::Double(this, info);
 }
 
 Napi::Value Tensor::Int(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-  torch::Tensor result = this->tensor.to(torch::kInt32);
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/int.cpp
+  return TensorOps::Int(this, info);
 }
 
 Napi::Value Tensor::Long(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-  torch::Tensor result = this->tensor.to(torch::kInt64);
-  return Tensor::NewInstance(env, result);
+  // Implementation moved to ops/long.cpp
+  return TensorOps::Long(this, info);
 }

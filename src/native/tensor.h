@@ -17,6 +17,12 @@
 #include "ops/sum.h"
 #include "ops/mean.h"
 #include "ops/cpu.h"
+#include "ops/cuda.h"
+#include "ops/mps.h"
+#include "ops/float.h"
+#include "ops/double.h"
+#include "ops/int.h"
+#include "ops/long.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
