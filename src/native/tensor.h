@@ -24,6 +24,11 @@
 #include "ops/int.h"
 #include "ops/long.h"
 #include "ops/to.h"
+#include "ops/shape.h"
+#include "ops/dtype.h"
+#include "ops/device.h"
+#include "ops/toString.h"
+#include "ops/toArray.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

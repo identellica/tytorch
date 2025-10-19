@@ -167,101 +167,28 @@ Napi::Value Tensor::To(const Napi::CallbackInfo& info) {
 }
 
 Napi::Value Tensor::ToString(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  std::ostringstream oss;
-  oss << this->tensor;
-
-  return Napi::String::New(env, oss.str());
+  // Implementation moved to ops/toString.cpp
+  return TensorOps::ToString(this, info);
 }
 
 Napi::Value Tensor::ToArray(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  // Flatten and convert to array
-  torch::Tensor flat = this->tensor.flatten().cpu().contiguous();
-
-  Napi::Array arr = Napi::Array::New(env, flat.numel());
-
-  auto dtype = flat.scalar_type();
-
-  if (dtype == torch::kFloat32) {
-    auto accessor = flat.accessor<float, 1>();
-    for (int64_t i = 0; i < flat.numel(); i++) {
-      arr[i] = Napi::Number::New(env, accessor[i]);
-    }
-  } else if (dtype == torch::kFloat64) {
-    auto accessor = flat.accessor<double, 1>();
-    for (int64_t i = 0; i < flat.numel(); i++) {
-      arr[i] = Napi::Number::New(env, accessor[i]);
-    }
-  } else if (dtype == torch::kInt32) {
-    auto accessor = flat.accessor<int32_t, 1>();
-    for (int64_t i = 0; i < flat.numel(); i++) {
-      arr[i] = Napi::Number::New(env, accessor[i]);
-    }
-  } else if (dtype == torch::kInt64) {
-    auto accessor = flat.accessor<int64_t, 1>();
-    for (int64_t i = 0; i < flat.numel(); i++) {
-      arr[i] = Napi::Number::New(env, accessor[i]);
-    }
-  } else {
-    // Fallback: convert to float32
-    flat = flat.to(torch::kFloat32);
-    auto accessor = flat.accessor<float, 1>();
-    for (int64_t i = 0; i < flat.numel(); i++) {
-      arr[i] = Napi::Number::New(env, accessor[i]);
-    }
-  }
-
-  return arr;
+  // Implementation moved to ops/toArray.cpp
+  return TensorOps::ToArray(this, info);
 }
 
 Napi::Value Tensor::Shape(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  auto sizes = this->tensor.sizes();
-  Napi::Array arr = Napi::Array::New(env, sizes.size());
-
-  for (size_t i = 0; i < sizes.size(); i++) {
-    arr[i] = Napi::Number::New(env, sizes[i]);
-  }
-
-  return arr;
+  // Implementation moved to ops/shape.cpp
+  return TensorOps::Shape(this, info);
 }
 
 Napi::Value Tensor::Dtype(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  std::string dtype_str;
-  auto dtype = this->tensor.dtype();
-
-  if (dtype == torch::kFloat32) dtype_str = "float32";
-  else if (dtype == torch::kFloat64) dtype_str = "float64";
-  else if (dtype == torch::kInt32) dtype_str = "int32";
-  else if (dtype == torch::kInt64) dtype_str = "int64";
-  else if (dtype == torch::kInt16) dtype_str = "int16";
-  else if (dtype == torch::kInt8) dtype_str = "int8";
-  else if (dtype == torch::kUInt8) dtype_str = "uint8";
-  else if (dtype == torch::kBool) dtype_str = "bool";
-  else dtype_str = "unknown";
-
-  return Napi::String::New(env, dtype_str);
+  // Implementation moved to ops/dtype.cpp
+  return TensorOps::Dtype(this, info);
 }
 
 Napi::Value Tensor::Device(const Napi::CallbackInfo& info) {
-  Napi::Env env = info.Env();
-
-  std::string device_str;
-  if (this->tensor.is_cuda()) {
-    device_str = "cuda:" + std::to_string(this->tensor.get_device());
-  } else if (this->tensor.is_mps()) {
-    device_str = "mps";
-  } else {
-    device_str = "cpu";
-  }
-
-  return Napi::String::New(env, device_str);
+  // Implementation moved to ops/device.cpp
+  return TensorOps::Device(this, info);
 }
 
 // Device management

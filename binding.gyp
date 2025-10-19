@@ -24,7 +24,12 @@
         "src/native/ops/double.cpp",
         "src/native/ops/int.cpp",
         "src/native/ops/long.cpp",
-        "src/native/ops/to.cpp"
+        "src/native/ops/to.cpp",
+        "src/native/ops/shape.cpp",
+        "src/native/ops/dtype.cpp",
+        "src/native/ops/device.cpp",
+        "src/native/ops/toString.cpp",
+        "src/native/ops/toArray.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
