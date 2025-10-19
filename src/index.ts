@@ -571,6 +571,39 @@ export class Tensor {
     return new Tensor(this._native.mse_loss(target._native, reduction));
   }
 
+  /**
+   * Compute Cross Entropy loss for classification tasks
+   * Formula: -sum(target * log(softmax(input)))
+   * Commonly used for multi-class classification
+   * @param target Target tensor with class indices (long dtype) or probabilities
+   * @param weight Optional weight tensor for each class (1D tensor with size equal to number of classes)
+   * @param reduction Reduction mode: "mean" (default), "sum", or "none"
+   * @param ignore_index Optional class index to ignore in loss computation (default: -100)
+   * @returns Loss tensor (scalar if reduction is "mean" or "sum", tensor if "none")
+   * @example
+   * // Classification example with class indices
+   * const logits = torch.tensor([[2.0, 1.0, 0.1], [0.5, 2.5, 0.3]]);  // 2 samples, 3 classes
+   * const targets = torch.tensor([0, 1], { dtype: 'long' });          // Class indices
+   * const loss = logits.cross_entropy(targets);
+   * console.log(loss.toArray());  // Scalar loss value
+   *
+   * // With class weights
+   * const weights = torch.tensor([1.0, 2.0, 1.0]);  // Weight class 1 more heavily
+   * const loss_weighted = logits.cross_entropy(targets, weights);
+   *
+   * // With ignore_index
+   * const targets_with_ignore = torch.tensor([0, -100], { dtype: 'long' });  // Ignore second sample
+   * const loss_ignore = logits.cross_entropy(targets_with_ignore, null, "mean", -100);
+   */
+  cross_entropy(
+    target: Tensor,
+    weight: Tensor | null = null,
+    reduction: "mean" | "sum" | "none" = "mean",
+    ignore_index: number = -100
+  ): Tensor {
+    return new Tensor(this._native.cross_entropy(target._native, weight?._native, reduction, ignore_index));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

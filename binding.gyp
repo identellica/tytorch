@@ -47,7 +47,8 @@
         "src/native/ops/tanh.cpp",
         "src/native/ops/softmax.cpp",
         "src/native/ops/log_softmax.cpp",
-        "src/native/ops/mse_loss.cpp"
+        "src/native/ops/mse_loss.cpp",
+        "src/native/ops/cross_entropy.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
