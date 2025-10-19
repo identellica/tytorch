@@ -297,6 +297,193 @@ These methods are useful but not critical for basic ML workflows.
 
 ---
 
+## 🚨 Critical Issue: Missing Error Handling
+
+**Priority:** HIGH - This is a serious bug that can crash Node.js
+
+### Problem Description
+
+**32 out of 47 C++ operations are missing try-catch blocks** around PyTorch calls. This means:
+
+- Invalid inputs cause **uncaught C++ exceptions**
+- These exceptions **terminate the Node.js process** instead of throwing JavaScript errors
+- Users cannot catch these errors with try-catch in their code
+- The application crashes instead of handling errors gracefully
+
+**Example of the bug:**
+```javascript
+// This will CRASH the entire Node.js process:
+const x = torch.tensor([1.0, 2.0, 3.0, 4.0]);
+const y = x.reshape([2, 3]); // Invalid: 4 elements can't reshape to 6
+
+// Error message:
+// libc++abi: terminating due to uncaught exception of type std::runtime_error
+// [Node.js process exits]
+```
+
+**Expected behavior:**
+```javascript
+// Should throw a catchable JavaScript error:
+try {
+  const x = torch.tensor([1.0, 2.0, 3.0, 4.0]);
+  const y = x.reshape([2, 3]);
+} catch (e) {
+  console.error('Caught error:', e.message);
+  // Program continues...
+}
+```
+
+### Operations Missing Error Handling
+
+**Arithmetic Operations (8/8 missing):**
+- [ ] `add.cpp`
+- [ ] `add_.cpp`
+- [ ] `sub.cpp`
+- [ ] `sub_.cpp`
+- [ ] `mul.cpp`
+- [ ] `mul_.cpp`
+- [ ] `div.cpp`
+- [ ] `div_.cpp`
+
+**Matrix Operations (1/1 missing):**
+- [ ] `matmul.cpp`
+
+**Reduction Operations (2/2 missing):**
+- [ ] `sum.cpp`
+- [ ] `mean.cpp`
+
+**Device Management (4/4 missing):**
+- [ ] `cpu.cpp`
+- [ ] `cuda.cpp`
+- [ ] `mps.cpp`
+- [ ] `to.cpp`
+
+**Dtype Conversions (5/5 missing):**
+- [ ] `float.cpp`
+- [ ] `double.cpp`
+- [ ] `int.cpp`
+- [ ] `long.cpp`
+- [ ] `to.cpp` (duplicate from device management)
+
+**Property Accessors (3/3 missing):**
+- [ ] `shape.cpp`
+- [ ] `dtype.cpp`
+- [ ] `device.cpp`
+
+**Utility Methods (2/2 missing):**
+- [ ] `to_string.cpp`
+- [ ] `to_array.cpp`
+
+**Shape Operations (6/6 missing):**
+- [ ] `reshape.cpp`
+- [ ] `flatten.cpp`
+- [ ] `unsqueeze.cpp`
+- [ ] `squeeze.cpp`
+- [ ] `transpose.cpp`
+- [ ] `permute.cpp`
+
+**Autograd Operations (2/6 missing):**
+- [ ] `requires_grad.cpp`
+- [ ] `grad.cpp`
+- [x] `backward.cpp` ✅ Has try-catch
+- [x] `zero_grad.cpp` ✅ Has try-catch
+- [x] `detach.cpp` ✅ Has try-catch
+- [x] `no_grad.cpp` ✅ Has try-catch
+
+**Activation Functions (0/3 missing):**
+- [x] `relu.cpp` ✅ Has try-catch
+- [x] `sigmoid.cpp` ✅ Has try-catch
+- [x] `tanh.cpp` ✅ Has try-catch
+
+### Fix Checklist
+
+For each operation listed above:
+
+1. **Open the .cpp file** (e.g., `src/native/ops/reshape.cpp`)
+
+2. **Wrap PyTorch calls in try-catch:**
+   ```cpp
+   // Before:
+   torch::Tensor result = torch::reshape(self->tensor, new_shape);
+   return Tensor::NewInstance(env, result);
+
+   // After:
+   try {
+     torch::Tensor result = torch::reshape(self->tensor, new_shape);
+     return Tensor::NewInstance(env, result);
+   } catch (const std::exception& e) {
+     Napi::Error::New(env, e.what()).ThrowAsJavaScriptException();
+     return env.Undefined();
+   }
+   ```
+
+3. **Test error handling:**
+   - Add test cases that intentionally cause errors
+   - Verify errors are catchable with JavaScript try-catch
+   - Verify error messages are helpful
+
+4. **Build and test:**
+   ```bash
+   pnpm build
+   pnpm test
+   ```
+
+### Implementation Strategy
+
+**Option A: Fix all at once**
+- Create a single PR fixing all 32 files
+- Pros: Comprehensive fix, ensures consistency
+- Cons: Large changeset, harder to review
+
+**Option B: Fix by category**
+- Fix one category at a time (e.g., all shape operations)
+- Pros: Easier to review, can prioritize high-risk operations
+- Cons: Takes longer, inconsistency during transition
+
+**Option C: Fix as we go**
+- Fix operations when we add tests or modify them
+- Pros: Minimal disruption, natural progression
+- Cons: Bug persists in unfixed operations
+
+**Recommendation:** Option B - Fix by category, starting with highest-risk operations:
+1. Shape operations (most likely to get invalid inputs)
+2. Arithmetic operations (commonly used)
+3. Device/dtype conversions
+4. Matrix operations
+5. Reductions and utilities
+6. Property accessors (lowest risk - rarely throw)
+
+### Testing Error Handling
+
+For each fixed operation, add tests like:
+
+```typescript
+describe('Error Handling', () => {
+  it('should throw catchable error on invalid input', () => {
+    expect(() => {
+      const x = torch.tensor([1.0, 2.0, 3.0, 4.0]);
+      x.reshape([2, 3]); // Invalid shape
+    }).toThrow();
+  });
+
+  it('should allow error to be caught', () => {
+    try {
+      const x = torch.tensor([1.0, 2.0, 3.0, 4.0]);
+      x.reshape([2, 3]);
+      expect(true).toBe(false); // Should not reach here
+    } catch (e) {
+      expect(e.message).toContain('invalid');
+    }
+  });
+});
+```
+
+### Going Forward
+
+**All new operations MUST include try-catch blocks.** This is now part of the standard implementation pattern.
+
+---
+
 ## 📊 Success Metrics
 
 **Phase 2 Complete When:**
@@ -347,11 +534,13 @@ These methods are useful but not critical for basic ML workflows.
 
 ### Development Guidelines
 
-1. Follow established extraction pattern for new methods
-2. Add both CPU and MPS tests for each method
-3. Ensure all tests pass before committing
-4. Document complex operations with comments
-5. Match PyTorch's API as closely as possible
+1. **REQUIRED:** Wrap all PyTorch C++ calls in try-catch blocks (see error handling section above)
+2. Follow established extraction pattern for new methods
+3. Add both CPU and MPS tests for each method
+4. Include error handling tests for invalid inputs
+5. Ensure all tests pass before committing
+6. Document complex operations with comments
+7. Match PyTorch's API as closely as possible
 
 ### PyTorch Compatibility
 
