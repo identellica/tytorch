@@ -45,6 +45,9 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     InstanceMethod("double", &Tensor::Double),
     InstanceMethod("int", &Tensor::Int),
     InstanceMethod("long", &Tensor::Long),
+
+    // Shape operations
+    InstanceMethod("reshape", &Tensor::Reshape),
   });
 
   constructor = Napi::Persistent(func);
@@ -226,4 +229,10 @@ Napi::Value Tensor::Int(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::Long(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/long.cpp
   return TensorOps::Long(this, info);
+}
+
+// Shape operations
+Napi::Value Tensor::Reshape(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/reshape.cpp
+  return TensorOps::Reshape(this, info);
 }

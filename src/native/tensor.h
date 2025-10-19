@@ -29,6 +29,7 @@
 #include "ops/device.h"
 #include "ops/toString.h"
 #include "ops/toArray.h"
+#include "ops/reshape.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -81,6 +82,9 @@ private:
   Napi::Value Double(const Napi::CallbackInfo& info);
   Napi::Value Int(const Napi::CallbackInfo& info);
   Napi::Value Long(const Napi::CallbackInfo& info);
+
+  // Shape operations
+  Napi::Value Reshape(const Napi::CallbackInfo& info);
 };
 
 #endif

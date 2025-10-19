@@ -262,6 +262,20 @@ export class Tensor {
     return this._native.device();
   }
 
+  // ========== Shape Operations ==========
+
+  /**
+   * Reshape tensor to new shape
+   * @param shape - Array of integers specifying the new shape
+   * @returns New tensor with specified shape
+   * @example
+   * const a = torch.ones([6]);
+   * const b = a.reshape([2, 3]); // Shape: [2, 3]
+   */
+  reshape(shape: number[]): Tensor {
+    return new Tensor(this._native.reshape(shape));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

@@ -29,7 +29,8 @@
         "src/native/ops/dtype.cpp",
         "src/native/ops/device.cpp",
         "src/native/ops/toString.cpp",
-        "src/native/ops/toArray.cpp"
+        "src/native/ops/toArray.cpp",
+        "src/native/ops/reshape.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
