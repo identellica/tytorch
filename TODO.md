@@ -6,18 +6,18 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 324 tests passing
+- 333 tests passing
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
-- Phase 2B (Autograd): 🚧 IN PROGRESS - `requires_grad` property complete
+- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - `requires_grad`, `backward()`, `grad`, `relu()` complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (31)
+## ✅ Completed Methods (35)
 
 ### Arithmetic Operations (8)
 
@@ -74,9 +74,12 @@
 - ✅ `transpose()` - Swap two dimensions of the tensor
 - ✅ `permute()` - Reorder dimensions according to specified order
 
-### Autograd Properties (1)
+### Autograd Operations (4)
 
 - ✅ `requires_grad` - Property to mark tensors for gradient tracking
+- ✅ `backward()` - Compute gradients via backpropagation
+- ✅ `grad` - Property to access computed gradients
+- ✅ `relu()` - ReLU activation function (max(0, x))
 
 ---
 
@@ -101,9 +104,9 @@ etc.
 ### 2. Autograd / Gradient Computation (CRITICAL)
 
 - [x] `requires_grad` property - Mark tensors for gradient tracking
-- [ ] `backward()` - Compute gradients via backpropagation
-- [ ] `grad` property - Access computed gradients
-- [ ] `zero_grad()` / `zero_()` - Clear gradients
+- [x] `backward()` - Compute gradients via backpropagation
+- [x] `grad` property - Access computed gradients
+- [ ] `zero_grad()` - Clear gradients (sets grad to None)
 - [ ] `detach()` - Detach from computation graph
 - [ ] `no_grad()` context - Disable gradient tracking
 
@@ -111,7 +114,7 @@ etc.
 
 ### 3. Activation Functions (CRITICAL)
 
-- [ ] `relu()` - ReLU activation (most common)
+- [x] `relu()` - ReLU activation (most common)
 - [ ] `sigmoid()` - Sigmoid activation
 - [ ] `tanh()` - Hyperbolic tangent
 - [ ] `softmax()` - Softmax (for classification)
@@ -332,7 +335,7 @@ These methods are useful but not critical for basic ML workflows.
 - Clean modular structure: one C++ file per operation
 - Operations in `src/native/ops/` directory
 - Consistent TensorOps namespace pattern
-- Comprehensive test coverage (316 tests passing across 21 test files)
+- Comprehensive test coverage (333 tests passing across 24 test files)
 
 ### Development Guidelines
 
