@@ -39,6 +39,7 @@
 #include "ops/backward.h"
 #include "ops/grad.h"
 #include "ops/zero_grad.h"
+#include "ops/detach.h"
 #include "ops/relu.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
@@ -107,6 +108,7 @@ private:
   Napi::Value Backward(const Napi::CallbackInfo& info);
   Napi::Value GetGrad(const Napi::CallbackInfo& info);
   Napi::Value ZeroGrad(const Napi::CallbackInfo& info);
+  Napi::Value Detach(const Napi::CallbackInfo& info);
 
   // Activation functions
   Napi::Value Relu(const Napi::CallbackInfo& info);

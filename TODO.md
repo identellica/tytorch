@@ -6,18 +6,18 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 343 tests passing
+- 356 tests passing
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
-- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - `requires_grad`, `backward()`, `grad`, `relu()` complete
+- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Core autograd complete (`requires_grad`, `backward()`, `grad`, `zero_grad()`, `detach()`), `relu()` complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (36)
+## ✅ Completed Methods (37)
 
 ### Arithmetic Operations (8)
 
@@ -74,12 +74,13 @@
 - ✅ `transpose()` - Swap two dimensions of the tensor
 - ✅ `permute()` - Reorder dimensions according to specified order
 
-### Autograd Operations (5)
+### Autograd Operations (6)
 
 - ✅ `requires_grad` - Property to mark tensors for gradient tracking
 - ✅ `backward()` - Compute gradients via backpropagation
 - ✅ `grad` - Property to access computed gradients
 - ✅ `zero_grad()` - Clear gradients (sets grad to None)
+- ✅ `detach()` - Detach tensor from computation graph
 - ✅ `relu()` - ReLU activation function (max(0, x))
 
 ---
@@ -108,7 +109,7 @@ etc.
 - [x] `backward()` - Compute gradients via backpropagation
 - [x] `grad` property - Access computed gradients
 - [x] `zero_grad()` - Clear gradients (sets grad to None)
-- [ ] `detach()` - Detach from computation graph
+- [x] `detach()` - Detach from computation graph
 - [ ] `no_grad()` context - Disable gradient tracking
 
 **Why**: This is THE foundation of training. No autograd = no learning!
@@ -336,7 +337,7 @@ These methods are useful but not critical for basic ML workflows.
 - Clean modular structure: one C++ file per operation
 - Operations in `src/native/ops/` directory
 - Consistent TensorOps namespace pattern
-- Comprehensive test coverage (343 tests passing across 27 test files)
+- Comprehensive test coverage (356 tests passing across 30 test files)
 
 ### Development Guidelines
 

@@ -441,6 +441,20 @@ export class Tensor {
     this._native.zeroGrad();
   }
 
+  /**
+   * Detach tensor from the computation graph
+   * Returns a new tensor that shares storage with the original but doesn't track gradients
+   * @returns Detached tensor
+   * @example
+   * const x = torch.tensor([1.0, 2.0], { requires_grad: true });
+   * const y = x.mul(2);
+   * const z = y.detach(); // z shares data with y but doesn't track gradients
+   * console.log(z.requires_grad); // false
+   */
+  detach(): Tensor {
+    return new Tensor(this._native.detach());
+  }
+
   // ========== Activation Functions ==========
 
   /**

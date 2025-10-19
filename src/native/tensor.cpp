@@ -60,6 +60,7 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     InstanceMethod("backward", &Tensor::Backward),
     InstanceMethod("getGrad", &Tensor::GetGrad),
     InstanceMethod("zeroGrad", &Tensor::ZeroGrad),
+    InstanceMethod("detach", &Tensor::Detach),
 
     // Activation functions
     InstanceMethod("relu", &Tensor::Relu),
@@ -310,12 +311,17 @@ Napi::Value Tensor::GetGrad(const Napi::CallbackInfo& info) {
   return TensorOps::GetGrad(this, info);
 }
 
-// Activation functions
 Napi::Value Tensor::ZeroGrad(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/zero_grad.cpp
   return TensorOps::ZeroGrad(this, info);
 }
 
+Napi::Value Tensor::Detach(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/detach.cpp
+  return TensorOps::Detach(this, info);
+}
+
+// Activation functions
 Napi::Value Tensor::Relu(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/relu.cpp
   return TensorOps::Relu(this, info);
