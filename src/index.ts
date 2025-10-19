@@ -520,6 +520,31 @@ export class Tensor {
     return new Tensor(this._native.softmax(dim));
   }
 
+  /**
+   * Apply log-softmax activation function along a dimension
+   * Computes log(softmax(x)) in a numerically stable way
+   * Formula: log_softmax(x_i) = x_i - log(sum(exp(x_j))) for all j in dimension
+   * This is more numerically stable than computing log(softmax(x)) separately
+   * Commonly used with NLL loss for classification
+   * @param dim Dimension along which to apply log_softmax (default: -1, last dimension)
+   * @returns New tensor with log_softmax applied
+   * @example
+   * // Classification logits for 2 samples, 3 classes
+   * const logits = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]);
+   * const log_probs = logits.log_softmax();  // Default dim=-1 (across classes)
+   * console.log(log_probs.toArray());
+   * // [[-2.41, -1.41, -0.41], [-2.41, -1.41, -0.41]]
+   * // exp(log_probs) gives the same result as softmax
+   *
+   * @example
+   * // More numerically stable than log(softmax(x))
+   * const stable = logits.log_softmax();
+   * const unstable = logits.softmax().log();  // Can lose precision
+   */
+  log_softmax(dim: number = -1): Tensor {
+    return new Tensor(this._native.log_softmax(dim));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

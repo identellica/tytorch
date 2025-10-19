@@ -6,18 +6,18 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 430 tests passing across 42 test files
+- 479 tests passing across 45 test files
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
-- Phase 2B (Autograd & Activations): 🚧 IN PROGRESS - Autograd ✅ COMPLETE (all 6 utilities), Activations: `relu()` ✅, `sigmoid()` ✅, `tanh()` ✅, `softmax()` ✅ complete
+- Phase 2B (Autograd & Activations): ✅ COMPLETE - Autograd ✅ COMPLETE (all 6 utilities), Activations: `relu()` ✅, `sigmoid()` ✅, `tanh()` ✅, `softmax()` ✅, `log_softmax()` ✅ complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (41)
+## ✅ Completed Methods (42)
 
 ### Arithmetic Operations (8)
 
@@ -83,12 +83,13 @@
 - ✅ `detach()` - Detach tensor from computation graph
 - ✅ `no_grad()` - Context function to disable gradient tracking
 
-### Activation Functions (4)
+### Activation Functions (5)
 
 - ✅ `relu()` - ReLU activation function (max(0, x))
 - ✅ `sigmoid()` - Sigmoid activation function (σ(x) = 1 / (1 + exp(-x)))
 - ✅ `tanh()` - Hyperbolic tangent activation (tanh(x) = (exp(x) - exp(-x)) / (exp(x) + exp(-x)))
 - ✅ `softmax()` - Softmax activation with optional dim parameter (for classification)
+- ✅ `log_softmax()` - Log-softmax activation (numerically stable log(softmax(x)))
 
 ---
 
@@ -121,13 +122,13 @@ etc.
 
 **Why**: This is THE foundation of training. No autograd = no learning!
 
-### 3. Activation Functions (CRITICAL)
+### 3. Activation Functions (CRITICAL) ✅ COMPLETE
 
 - [x] `relu()` - ReLU activation (most common)
 - [x] `sigmoid()` - Sigmoid activation (σ(x) = 1 / (1 + exp(-x)))
 - [x] `tanh()` - Hyperbolic tangent
 - [x] `softmax()` - Softmax (for classification)
-- [ ] `log_softmax()` - Log-softmax (numerically stable)
+- [x] `log_softmax()` - Log-softmax (numerically stable)
 
 **Why**: Essential for any neural network layer.
 
@@ -391,11 +392,12 @@ try {
 - [x] `detach.cpp` ✅ Has try-catch
 - [x] `no_grad.cpp` ✅ Has try-catch
 
-**Activation Functions (0/4 missing):**
+**Activation Functions (0/5 missing):**
 - [x] `relu.cpp` ✅ Has try-catch
 - [x] `sigmoid.cpp` ✅ Has try-catch
 - [x] `tanh.cpp` ✅ Has try-catch
 - [x] `softmax.cpp` ✅ Has try-catch
+- [x] `log_softmax.cpp` ✅ Has try-catch
 
 ### Fix Checklist
 

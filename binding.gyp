@@ -45,7 +45,8 @@
         "src/native/ops/relu.cpp",
         "src/native/ops/sigmoid.cpp",
         "src/native/ops/tanh.cpp",
-        "src/native/ops/softmax.cpp"
+        "src/native/ops/softmax.cpp",
+        "src/native/ops/log_softmax.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
