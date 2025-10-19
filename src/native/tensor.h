@@ -23,6 +23,7 @@
 #include "ops/double.h"
 #include "ops/int.h"
 #include "ops/long.h"
+#include "ops/to.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:

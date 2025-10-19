@@ -23,7 +23,8 @@
         "src/native/ops/float.cpp",
         "src/native/ops/double.cpp",
         "src/native/ops/int.cpp",
-        "src/native/ops/long.cpp"
+        "src/native/ops/long.cpp",
+        "src/native/ops/to.cpp"
       ],
       "include_dirs": [
         "<!@(node -p \"require('node-addon-api').include\")",
