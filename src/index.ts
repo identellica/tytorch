@@ -638,6 +638,38 @@ export class Tensor {
     return new Tensor(this._native.nll_loss(target._native, weight?._native, reduction, ignore_index));
   }
 
+  /**
+   * Compute Binary Cross Entropy loss for binary classification
+   * Formula: -[y * log(x) + (1 - y) * log(1 - x)]
+   * Used for binary classification tasks where input is probabilities (after sigmoid)
+   * @param target Target tensor with binary labels (0 or 1)
+   * @param weight Optional weight tensor for each element
+   * @param reduction Reduction mode: "mean" (default), "sum", or "none"
+   * @returns Loss tensor (scalar if reduction is "mean" or "sum", tensor if "none")
+   * @example
+   * // Binary classification with sigmoid outputs
+   * const logits = torch.tensor([0.5, 2.0, -1.0]);
+   * const probs = logits.sigmoid();  // Convert to probabilities
+   * const targets = torch.tensor([1.0, 1.0, 0.0]);
+   * const loss = probs.binary_cross_entropy(targets);
+   * console.log(loss.toArray());  // Scalar loss value
+   *
+   * // With weights
+   * const weights = torch.tensor([1.0, 2.0, 1.0]);  // Weight second sample more
+   * const loss_weighted = probs.binary_cross_entropy(targets, weights);
+   *
+   * // With reduction none (per-element losses)
+   * const losses = probs.binary_cross_entropy(targets, null, "none");
+   * console.log(losses.toArray());  // [loss1, loss2, loss3]
+   */
+  binary_cross_entropy(
+    target: Tensor,
+    weight: Tensor | null = null,
+    reduction: "mean" | "sum" | "none" = "mean"
+  ): Tensor {
+    return new Tensor(this._native.binary_cross_entropy(target._native, weight?._native, reduction));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

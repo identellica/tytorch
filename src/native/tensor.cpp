@@ -73,6 +73,7 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     InstanceMethod("mse_loss", &Tensor::MseLoss),
     InstanceMethod("cross_entropy", &Tensor::CrossEntropy),
     InstanceMethod("nll_loss", &Tensor::NllLoss),
+    InstanceMethod("binary_cross_entropy", &Tensor::BinaryCrossEntropy),
   });
 
   constructor = Napi::Persistent(func);
@@ -369,4 +370,9 @@ Napi::Value Tensor::CrossEntropy(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::NllLoss(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/nll_loss.cpp
   return TensorOps::NllLoss(this, info);
+}
+
+Napi::Value Tensor::BinaryCrossEntropy(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/binary_cross_entropy.cpp
+  return TensorOps::BinaryCrossEntropy(this, info);
 }
