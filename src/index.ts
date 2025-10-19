@@ -545,6 +545,32 @@ export class Tensor {
     return new Tensor(this._native.log_softmax(dim));
   }
 
+  // ========== Loss Functions ==========
+
+  /**
+   * Compute Mean Squared Error (MSE) loss between predictions and targets
+   * Formula: loss = mean((input - target)^2)
+   * Commonly used for regression tasks
+   * @param target Target tensor with same shape as input
+   * @param reduction Reduction mode: "mean" (default), "sum", or "none"
+   * @returns Loss tensor (scalar if reduction is "mean" or "sum", tensor if "none")
+   * @example
+   * // Regression example
+   * const predictions = torch.tensor([2.5, 0.0, 2.0, 8.0]);
+   * const targets = torch.tensor([3.0, -0.5, 2.0, 7.0]);
+   * const loss = predictions.mse_loss(targets);
+   * console.log(loss.toArray());  // [0.375] (mean of squared errors)
+   *
+   * @example
+   * // With different reductions
+   * const loss_mean = predictions.mse_loss(targets, "mean");  // Scalar: average loss
+   * const loss_sum = predictions.mse_loss(targets, "sum");    // Scalar: sum of losses
+   * const loss_none = predictions.mse_loss(targets, "none");  // Tensor: per-element losses
+   */
+  mse_loss(target: Tensor, reduction: "mean" | "sum" | "none" = "mean"): Tensor {
+    return new Tensor(this._native.mse_loss(target._native, reduction));
+  }
+
   // ========== Conversion to JS ==========
 
   /**

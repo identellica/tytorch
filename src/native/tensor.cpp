@@ -68,6 +68,9 @@ Napi::Object Tensor::Init(Napi::Env env, Napi::Object exports) {
     InstanceMethod("tanh", &Tensor::Tanh),
     InstanceMethod("softmax", &Tensor::Softmax),
     InstanceMethod("log_softmax", &Tensor::LogSoftmax),
+
+    // Loss functions
+    InstanceMethod("mse_loss", &Tensor::MseLoss),
   });
 
   constructor = Napi::Persistent(func);
@@ -349,4 +352,9 @@ Napi::Value Tensor::Softmax(const Napi::CallbackInfo& info) {
 Napi::Value Tensor::LogSoftmax(const Napi::CallbackInfo& info) {
   // Implementation moved to ops/log_softmax.cpp
   return TensorOps::LogSoftmax(this, info);
+}
+
+Napi::Value Tensor::MseLoss(const Napi::CallbackInfo& info) {
+  // Implementation moved to ops/mse_loss.cpp
+  return TensorOps::MseLoss(this, info);
 }

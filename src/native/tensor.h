@@ -45,6 +45,7 @@
 #include "ops/tanh.h"
 #include "ops/softmax.h"
 #include "ops/log_softmax.h"
+#include "ops/mse_loss.h"
 
 class Tensor : public Napi::ObjectWrap<Tensor> {
 public:
@@ -120,6 +121,9 @@ private:
   Napi::Value Tanh(const Napi::CallbackInfo& info);
   Napi::Value Softmax(const Napi::CallbackInfo& info);
   Napi::Value LogSoftmax(const Napi::CallbackInfo& info);
+
+  // Loss functions
+  Napi::Value MseLoss(const Napi::CallbackInfo& info);
 };
 
 #endif

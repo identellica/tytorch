@@ -6,18 +6,19 @@
 
 - All 24 tensor operations extracted to modular files
 - Test suite reorganized (unit/cpu/mps)
-- 479 tests passing across 45 test files
+- 529 tests passing across 48 test files
 - Clean, maintainable architecture established
 
 **Phase 2: Essential ML Methods** 🚧 IN PROGRESS
 
 - Phase 2A (Shape Operations): ✅ COMPLETE - All 6 shape operations implemented
 - Phase 2B (Autograd & Activations): ✅ COMPLETE - Autograd ✅ COMPLETE (all 6 utilities), Activations: `relu()` ✅, `sigmoid()` ✅, `tanh()` ✅, `softmax()` ✅, `log_softmax()` ✅ complete
+- Phase 2C (Loss Functions): 🚧 IN PROGRESS - `mse_loss()` ✅ complete
 - Focus on methods needed for real machine learning work
 
 ---
 
-## ✅ Completed Methods (42)
+## ✅ Completed Methods (43)
 
 ### Arithmetic Operations (8)
 
@@ -91,6 +92,10 @@
 - ✅ `softmax()` - Softmax activation with optional dim parameter (for classification)
 - ✅ `log_softmax()` - Log-softmax activation (numerically stable log(softmax(x)))
 
+### Loss Functions (1)
+
+- ✅ `mse_loss()` - Mean Squared Error loss (for regression)
+
 ---
 
 ## 🎯 High Priority: Essential ML Methods
@@ -134,7 +139,7 @@ etc.
 
 ### 4. Loss Functions (CRITICAL)
 
-- [ ] `mse_loss()` - Mean squared error (regression)
+- [x] `mse_loss()` - Mean squared error (regression)
 - [ ] `cross_entropy()` - Cross-entropy loss (classification)
 - [ ] `nll_loss()` - Negative log-likelihood
 - [ ] `binary_cross_entropy()` - Binary classification loss
@@ -398,6 +403,9 @@ try {
 - [x] `tanh.cpp` ✅ Has try-catch
 - [x] `softmax.cpp` ✅ Has try-catch
 - [x] `log_softmax.cpp` ✅ Has try-catch
+
+**Loss Functions (0/1 missing):**
+- [x] `mse_loss.cpp` ✅ Has try-catch
 
 ### Fix Checklist
 
