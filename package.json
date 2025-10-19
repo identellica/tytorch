@@ -13,9 +13,11 @@
   },
   "scripts": {
     "install": "node-gyp rebuild",
-    "build": "node-gyp rebuild && tsc",
-    "build:native": "node-gyp rebuild",
+    "build": "node-gyp build --jobs max && tsc",
+    "build:native": "node-gyp build --jobs max",
+    "build:native:clean": "node-gyp rebuild --jobs max",
     "build:ts": "tsc",
+    "clean": "node-gyp clean",
     "test": "pnpm test:unit && pnpm test:cpu && pnpm test:mps",
     "test:unit": "vitest run test/unit",
     "test:cpu": "vitest run test/cpu",
